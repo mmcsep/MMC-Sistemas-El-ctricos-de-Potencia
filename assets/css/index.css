@@ -1787,6 +1787,38 @@ body.dialog-open {
     }
 }
 
+
+/* ===== PÁRRAFOS JUSTIFICADOS ===== */
+p,
+.spec p,
+.svc-lead,
+.step-text {
+    text-align: justify;
+    text-justify: inter-word;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+}
+
+/* códigos técnicos: nunca se dividen */
+.code {
+    white-space: nowrap;
+    -webkit-hyphens: none;
+    hyphens: none;
+}
+
+/* textos cortos o etiquetas: se quedan alineados a la izquierda */
+.sum-time,
+.sum-label,
+.step-who,
+.step-cap .step-text,
+.form-note,
+.footer-bottom,
+.hero-social span {
+    text-align: left;
+    -webkit-hyphens: manual;
+    hyphens: manual;
+}
+
 /* ===== NORMATECA (ventana) ===== */
 /* =================
    MODAL NORMATECA 
