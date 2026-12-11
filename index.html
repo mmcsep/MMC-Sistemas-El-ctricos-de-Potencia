@@ -343,7 +343,7 @@
                     <p class="sum-text">Instalación de hasta <strong>2 transformadores</strong> de distribución (propiedad
                         de CFE), construcción de hasta <strong>1,000 metros</strong> de línea en media tensión (RGD) o
                         demanda <strong>menor a 1 MW</strong>.</p>
-                    <button class="sum-link" data-tab="tab-menor">Ver procedimiento</button>
+                    <button class="sum-link" data-tab="tab-menor" aria-controls="proc-area" aria-expanded="false">Ver procedimiento</button>
                 </article>
                 <article class="sum-card">
                     <h3>Obra mayor</h3>
@@ -352,7 +352,7 @@
                     <p class="sum-text">Instalación de <strong>3 o más transformadores</strong>, construcción mayor a
                         <strong>1,000 metros</strong> de línea en media tensión o demanda <strong>igual o mayor a 1
                             MW</strong>.</p>
-                    <button class="sum-link" data-tab="tab-mayor">Ver procedimiento</button>
+                    <button class="sum-link" data-tab="tab-mayor" aria-controls="proc-area" aria-expanded="false">Ver procedimiento</button>
                 </article>
                 <article class="sum-card sum-cenace">
                     <h3>Con intervención del CENACE</h3>
@@ -363,6 +363,7 @@
                 </article>
             </div>
 
+            <div class="proc-area" id="proc-area">
             <div class="proc-bar">
                 <div class="proc-tabs" role="tablist" aria-label="Tipo de obra">
                     <button class="proc-tab" role="tab" id="tab-menor" aria-controls="proc-menor"
@@ -370,6 +371,7 @@
                     <button class="proc-tab" role="tab" id="tab-mayor" aria-controls="proc-mayor"
                         aria-selected="false">Obra mayor</button>
                 </div>
+                <button class="proc-close" id="proc-close" type="button">Ocultar procedimiento</button>
                 <ul class="proc-legend">
                     <li class="lg-cliente">Solicitante, proyectista o constructor</li>
                     <li class="lg-cfe">CFE</li>
@@ -587,6 +589,7 @@
                         </div>
                     </li>
                 </ol>
+            </div>
             </div>
         </div>
     </section>

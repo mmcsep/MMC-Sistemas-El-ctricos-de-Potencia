@@ -242,13 +242,27 @@ function initHeaderShadow() {
     });
 }
 
-// ===== 6. PESTAÑAS DE PROCEDIMIENTOS CFE =====
+// ===== 6. PROCEDIMIENTOS CFE (cerrados hasta "Ver procedimiento") =====
 function initProcTabs() {
     const tabs = Array.from(document.querySelectorAll('.proc-tab'));
-    if (!tabs.length) return;
+    const area = document.getElementById('proc-area');
+    const links = Array.from(document.querySelectorAll('.sum-link[data-tab]'));
+    const closeBtn = document.getElementById('proc-close');
+    if (!tabs.length || !area) return;
     document.documentElement.classList.add('js-tabs');
 
+    let current = tabs[0];
+
+    function updateLinks() {
+        links.forEach(btn => {
+            const open = !area.hidden && btn.dataset.tab === current.id;
+            btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            btn.textContent = open ? 'Ocultar procedimiento' : 'Ver procedimiento';
+        });
+    }
+
     function select(tab, focus) {
+        current = tab;
         tabs.forEach(t => {
             const on = t === tab;
             t.setAttribute('aria-selected', on ? 'true' : 'false');
@@ -257,6 +271,19 @@ function initProcTabs() {
             if (panel) panel.hidden = !on;
         });
         if (focus) tab.focus();
+        updateLinks();
+    }
+
+    function openArea(tab) {
+        area.hidden = false;
+        select(tab, false);
+        area.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function closeArea(returnTo) {
+        area.hidden = true;
+        updateLinks();
+        if (returnTo) returnTo.focus();
     }
 
     tabs.forEach((tab, i) => {
@@ -270,17 +297,28 @@ function initProcTabs() {
         });
     });
 
-    // Botones "Ver procedimiento" del resumen
-    document.querySelectorAll('.sum-link[data-tab]').forEach(btn => {
+    links.forEach(btn => {
         btn.addEventListener('click', () => {
             const tab = document.getElementById(btn.dataset.tab);
             if (!tab) return;
-            select(tab, false);
-            document.querySelector('.proc-bar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (!area.hidden && current === tab) {
+                closeArea();
+            } else {
+                openArea(tab);
+            }
         });
     });
 
+    closeBtn?.addEventListener('click', () => {
+        const link = links.find(l => l.dataset.tab === current.id);
+        closeArea(link);
+        document.querySelector('.cfe-summary')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // Estado inicial: procedimientos cerrados
     select(tabs[0], false);
+    area.hidden = true;
+    updateLinks();
 }
 
 // ===== INICIALIZACIÓN =====

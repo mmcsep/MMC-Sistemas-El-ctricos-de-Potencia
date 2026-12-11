@@ -697,7 +697,10 @@ details[open] > summary::after {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 20px;
-    margin-bottom: 72px;
+}
+
+.proc-area {
+    margin-top: 64px;
 }
 
 .sum-card {
@@ -769,13 +772,50 @@ details[open] > summary::after {
 @media (max-width: 900px) {
     .cfe-summary {
         grid-template-columns: 1fr;
-        margin-bottom: 56px;
+    }
+
+    .proc-area {
+        margin-top: 48px;
     }
 }
 
 /* Procedimientos CFE (obra menor / obra mayor) */
-.proc-bar {
+.proc-area {
     scroll-margin-top: 130px;
+}
+
+.proc-area[hidden] {
+    display: none;
+}
+
+.cfe-summary {
+    scroll-margin-top: 130px;
+}
+
+.proc-close {
+    display: none;
+    padding: 10px 4px;
+    font-family: var(--font);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--gris);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+.proc-close:hover {
+    color: var(--verde);
+}
+
+.js-tabs .proc-close {
+    display: inline-block;
+    margin-right: auto;
+}
+
+.proc-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
