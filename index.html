@@ -9,13 +9,10 @@
     <meta name="keywords"
         content="ingeniería eléctrica, instalaciones eléctricas, mantenimiento eléctrico, CFE, proyectos eléctricos">
 
-    <!-- Preconnect para mejorar rendimiento -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-    <!-- Fuentes de Google -->
     <link
-        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Manrope:wght@400;500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap"
         rel="stylesheet">
 
     <link rel="stylesheet" href="assets/css/index.css">
@@ -25,336 +22,179 @@
 
 <body>
     <!-- ========================================
-         TOP BAR - Información de contacto rápida
+         TOP BAR
          ======================================== -->
     <div class="top-bar">
-        <div class="container">
-            <div class="top-bar-content">
-                <!-- Información de contacto -->
-                <div class="contact-info">
-                    <a href="mailto:mccsistemaselectricos@outlook.com" class="info-item">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" aria-hidden="true">
-                            <rect x="2" y="4" width="20" height="16" rx="2" />
-                            <path d="m2 7 10 6 10-6" />
-                        </svg>
-                        <span>mccsistemaselectricos@outlook.com</span>
-                    </a>
-                    <a href="tel:+525569067198" class="info-item">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" aria-hidden="true">
-                            <path
-                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                        </svg>
-                        <span>55 6906 7198</span>
-                    </a>
-                    <span class="info-item">RFC: MSE2602204C3</span>
-                </div>
-
-                <!-- Redes sociales -->
-                <div class="social-links">
-                    <a href="https://www.facebook.com/profile.php?id=61587733804878" class="social-icon"
-                        title="Síguenos en Facebook" aria-label="Facebook">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path
-                                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
-                        </svg>
-                    </a>
-                    <a href="https://www.instagram.com/mmcsistemaselectricosp/" class="social-icon"
-                        title="Síguenos en Instagram" aria-label="Instagram">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path
-                                d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
-                        </svg>
-                    </a>
-                </div>
+        <div class="container top-bar-content">
+            <div class="contact-info">
+                <a href="mailto:mccsistemaselectricos@outlook.com" class="info-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
+                        <rect x="2" y="4" width="20" height="16" rx="2" />
+                        <path d="m2 7 10 6 10-6" />
+                    </svg>
+                    <span>mccsistemaselectricos@outlook.com</span>
+                </a>
+                <a href="tel:+525569067198" class="info-item">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        aria-hidden="true">
+                        <path
+                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    <span>55 6906 7198</span>
+                </a>
+                <span class="info-item info-rfc">RFC: MSE2602204C3</span>
+            </div>
+            <div class="social-links">
+                <a href="https://www.facebook.com/profile.php?id=61587733804878" class="social-icon" target="_blank"
+                    rel="noopener" title="Síguenos en Facebook" aria-label="Facebook">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                    </svg>
+                </a>
+                <a href="https://www.instagram.com/mmcsistemaselectricosp/" class="social-icon" target="_blank"
+                    rel="noopener" title="Síguenos en Instagram" aria-label="Instagram">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path
+                            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                    </svg>
+                </a>
             </div>
         </div>
     </div>
 
     <!-- ========================================
-         HEADER - Navegación principal
+         HEADER
          ======================================== -->
     <header id="header" role="banner">
         <nav role="navigation" aria-label="Navegación principal">
-            <div class="container">
-                <div class="nav-content">
-                    <!-- Logo de la empresa -->
-                    <div class="logo">
-                        <div class="logo-img">
-                            <img src="/assets/images/LogoOFC.png" alt="logo MMC">
-                        </div>
-                        <div class="logo-text">
-                            <h2>MMC Sistemas Eléctricos</h2>
-                            <p class="logo-subtitle">de Potencia S.A. de C.V.</p>
-                        </div>
-                    </div>
+            <div class="container nav-content">
+                <a href="#inicio" class="logo">
+                    <img src="/assets/images/LogoOFC.png" alt="Logo MMC" class="logo-img">
+                    <span class="logo-text">
+                        <strong>MMC Sistemas Eléctricos</strong>
+                        <small>de Potencia S.A. de C.V.</small>
+                    </span>
+                </a>
 
-                    <!-- Enlaces de navegación -->
-                    <ul class="nav-links" id="navLinks">
-                        <li><a href="#inicio" class="nav-link">Inicio</a></li>
-                        <li><a href="#servicios" class="nav-link">Servicios</a></li>
-                        <li><a href="#normateca" class="nav-link">Normateca</a></li>
-                        <li><a href="#cotizacion" class="nav-link">Cotización</a></li>
-                        <li><a href="#contacto" class="nav-link">Contacto</a></li>
-                    </ul>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#inicio" class="nav-link">Inicio</a></li>
+                    <li><a href="#servicios" class="nav-link">Servicios</a></li>
+                    <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
+                    <li><a href="#normateca" class="nav-link">Normateca</a></li>
+                    <li><a href="#contacto" class="nav-link">Contacto</a></li>
+                    <li class="nav-cta-item"><a href="#cotizacion" class="btn btn-primary btn-sm">Solicitar
+                            cotización</a></li>
+                </ul>
 
-                    <!-- Botón de menú móvil -->
-                    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación"
-                        aria-expanded="false">
-                        <span></span>
-                        <span></span>
-                        <span></span>
-                    </button>
-                </div>
+                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación"
+                    aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
             </div>
         </nav>
     </header>
 
     <!-- ========================================
-         HERO SECTION - Sección principal
+         HERO
          ======================================== -->
     <section id="inicio" class="hero-section">
-        <!-- Efectos visuales de fondo -->
-        <div class="hero-background" aria-hidden="true">
-            <div class="gradient-orb orb-1"></div>
-            <div class="gradient-orb orb-2"></div>
-            <div class="gradient-orb orb-3"></div>
-        </div>
-
-        <div class="container">
-            <div class="hero-content">
-                <div class="hero-text">
-                    <!-- Badge de innovación -->
-                    <div class="hero-badge">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M13 10V3L4 14h7v7l9-11h-7z" />
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <span class="eyebrow eyebrow-light">Ingeniería eléctrica · Media y baja tensión</span>
+                <h1>Energía que impulsa.<br>Ingeniería que transforma.<br><span>Soluciones que trascienden.</span>
+                </h1>
+                <p class="hero-description">
+                    Diseño, planificación y ejecución de instalaciones eléctricas a la medida para proyectos
+                    domésticos, comerciales e industriales, con gestoría completa ante CFE.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#cotizacion" class="btn btn-primary">
+                        Solicitar cotización
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path d="M5 12h14M12 5l7 7-7 7" />
                         </svg>
-                        Innovación Eléctrica
-                    </div>
-
-                    <!-- Título principal -->
-                    <h1>MMC Sistemas Eléctricos de Potencia S.A de C.V</h1>
-                    <p class="hero-subtitle">"Energía que impulsa. Ingeniería que transforma. Soluciones que
-                        trascienden"</p>
-                    <p class="hero-description">
-                        En MMC Sistemas Eléctricos de Potencia S.A. de C.V. transformamos tus proyectos en soluciones
-                        eléctricas seguras, eficientes y de alto rendimiento. Nos especializamos en el diseño,
-                        planificación y ejecución de instalaciones eléctricas a la medida, integrando tecnología de
-                        vanguardia e innovación en cada etapa del proceso.
-                        Nuestro compromiso es ofrecer sistemas eléctricos confiables y personalizados que impulsen la
-                        productividad de tu empresa, optimicen su operación y garanticen resultados duraderos y de alta
-                        calidad.
-                    </p>
-
-                    <!-- Botones de acción -->
-                    <div class="hero-buttons">
-                        <a href="#cotizacion" class="btn btn-primary">
-                            Solicitar Cotización
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                                stroke-width="2" aria-hidden="true">
-                                <path d="M5 12h14M12 5l7 7-7 7" />
-                            </svg>
-                        </a>
-                        <a href="#servicios" class="btn btn-secondary">
-                            Ver Servicios
-                        </a>
-                    </div>
+                    </a>
+                    <a href="#servicios" class="btn btn-ghost">Ver servicios</a>
+                </div>
+            </div>
+            <div class="hero-media">
+                <img src="assets/images/proyecto-10.jpg" alt="Instalación de transformador tipo seco 440 volts">
+                <div class="hero-media-card">
+                    <span class="hero-media-label">Diseño conforme a</span>
+                    <strong>NOM-001-SEDE-2012</strong>
+                    <span>Código de Red · Especificaciones CFE</span>
                 </div>
             </div>
         </div>
-    </section>
 
-    <!-- ========================================
-         CAROUSEL SECTION - Galería de proyectos
-         ======================================== -->
-    <section class="carousel-section">
         <div class="container">
-            <div class="section-header">
-                <div class="section-badge">GALERÍA</div>
-                <h2>Nuestros Proyectos</h2>
-                <p class="section-description">Conoce nuestros trabajos en instalaciones
-                    eléctricas</p>
+            <ul class="credentials">
+                <li>
+                    <strong>Media y baja tensión</strong>
+                    <span>Redes aéreas y subterráneas</span>
+                </li>
+                <li>
+                    <strong>Gestoría ante CFE</strong>
+                    <span>Obras menores y aportaciones</span>
+                </li>
+                <li>
+                    <strong>Dictamen UVIE</strong>
+                    <span>Verificación de instalaciones</span>
+                </li>
+                <li>
+                    <strong>Pruebas y mantenimiento</strong>
+                    <span>Megger, TTR y termografía</span>
+                </li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- ========================================
+         NOSOTROS
+         ======================================== -->
+    <section class="about-section">
+        <div class="container about-grid">
+            <div>
+                <span class="eyebrow">Quiénes somos</span>
+                <h2>Sistemas eléctricos seguros, eficientes y de alto rendimiento</h2>
             </div>
-
-            <div class="carousel-container">
-                <div class="carousel-wrapper">
-                    <div class="carousel-track" id="carouselTrack">
-                        <!-- Slide 1 -->
-                        <div class="carousel-slide active">
-                            <div class="carousel-image">
-                                <img src="assets/images/proyecto-1.jpg"
-                                    alt="Instalación De Cable Subterráneo AL-XLP-1/0" loading="lazy">
-                            </div>
-                            <div class="carousel-caption">
-                                <h3>Instalación De Cable Subterráneo AL-XLP-1/0</h3>
-                            </div>
-                        </div>
-
-                        <!-- Slide 2 -->
-                        <div class="carousel-slide">
-                            <div class="carousel-image">
-                                <img src="assets/images/proyecto-2.jpg"
-                                    alt="Instalación de concentración de medidores en baja tensión" loading="lazy">
-                            </div>
-                            <div class="carousel-caption">
-                                <h3>Instalación de concentración de medidores en baja tensión</h3>
-                            </div>
-                        </div>
-
-                        <!-- Slide 3 -->
-                        <div class="carousel-slide">
-                            <div class="carousel-image">
-                                <img src="assets/images/proyecto-3.jpg"
-                                    alt="Instalación Ee Equipo Seccionador En Media Tensión" loading="lazy">
-                            </div>
-                            <div class="carousel-caption">
-                                <h3>Instalación Ee Equipo Seccionador En Media Tensión</h3>
-                            </div>
-                        </div>
-
-                        <!-- Slide 4 -->
-                        <div class="carousel-slide">
-                            <div class="carousel-image">
-                                <img src="assets/images/proyecto-4.jpg" alt="Termografía Infrarroja" loading="lazy">
-                            </div>
-                            <div class="carousel-caption">
-                                <h3>Termografía Infrarroja</h3>
-                            </div>
-                        </div>
-
-                        <!-- Slide 5 -->
-                        <div class="carousel-slide">
-                            <div class="carousel-image">
-                                <img src="assets/images/proyecto-5.jpg"
-                                    alt="Instalación De Transición Aéreo Subterránea En Media Tensión 23kv"
-                                    loading="lazy">
-                            </div>
-                            <div class="carousel-caption">
-                                <h3>Instalación De Transición Aéreo Subterránea En Media Tensión 23kv</h3>
-                            </div>
-                        </div>
-
-                        <!-- Slide 6 -->
-                        <div class="carousel-slide">
-                            <div class="carousel-image">
-                                <img src="assets/images/proyecto-6.jpg"
-                                    alt="Instalación De Equipo Compacto De Medición En Media Tensión" loading="lazy">
-                            </div>
-                            <div class="carousel-caption">
-                                <h3>Instalación De Equipo Compacto De Medición En Media Tensión</h3>
-                            </div>
-                        </div>
-
-                        <!--Slide 7-->
-                        <div class="carousel-slide">
-                            <div class="carousel-image">
-                                <img src="assets/images/proyecto-7.jpg"
-                                    alt="Instalación De Transformador Trifasico Tipo Pedestal" loading="lazy">
-                            </div>
-                            <div class="carousel-caption">
-                                <h3>Instalación De Transformador Trifásico Tipo Pedestal</h3>
-                            </div>
-                        </div>
-
-                        <!--Slide 8-->
-                        <div class="carousel-slide">
-                            <div class="carousel-image">
-                                <img src="assets/images/proyecto-8.jpg"
-                                    alt="Maniobra para la instalación de transformador trifasico tipo poste"
-                                    loading="lazy">
-                            </div>
-                            <div class="carousel-caption">
-                                <h3>Maniobra para la instalación de transformador trifasico tipo poste</h3>
-                            </div>
-                        </div>
-
-                        <!--Slide 9-->
-                        <div class="carousel-slide">
-                            <div class="carousel-image">
-                                <img src="assets/images/proyecto-9.jpg"
-                                    alt="Maniobra para realizar libranza de transición aéreo subterráneo"
-                                    loading="lazy">
-                            </div>
-                            <div class="carousel-caption">
-                                <h3>Maniobra para realizar libranza de transición aéreo subterráneo</h3>
-                            </div>
-                        </div>
-
-                        <!--Slide 10-->
-                        <div class="carousel-slide">
-                            <div class="carousel-image">
-                                <img src="assets/images/proyecto-10.jpg"
-                                    alt="Instalación de transformador tipo seco 440 volts" loading="lazy">
-                            </div>
-                            <div class="carousel-caption">
-                                <h3>Instalación de transformador tipo seco 440 volts</h3>
-                            </div>
-                        </div>
-
-                        <!--Slide 11-->
-                        <div class="carousel-slide">
-                            <div class="carousel-image">
-                                <img src="assets/images/proyecto-11.jpg"
-                                    alt="Instalación de soportes y charola portacables para baja y media tensión"
-                                    loading="lazy">
-                            </div>
-                            <div class="carousel-caption">
-                                <h3>Instalación de soportes y charola portacables para baja y media tensión</h3>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Controles del carrusel -->
-                <button class="carousel-button carousel-button-prev" id="carouselPrev" aria-label="Imagen anterior">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M15 18l-6-6 6-6" />
-                    </svg>
-                </button>
-                <button class="carousel-button carousel-button-next" id="carouselNext" aria-label="Imagen siguiente">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M9 18l6-6-6-6" />
-                    </svg>
-                </button>
-
-                <!-- Indicadores -->
-                <div class="carousel-indicators" id="carouselIndicators">
-                    <button class="indicator active" data-slide="0" aria-label="Ir a slide 1"></button>
-                    <button class="indicator" data-slide="1" aria-label="Ir a slide 2"></button>
-                    <button class="indicator" data-slide="2" aria-label="Ir a slide 3"></button>
-                    <button class="indicator" data-slide="3" aria-label="Ir a slide 4"></button>
-                    <button class="indicator" data-slide="4" aria-label="Ir a slide 5"></button>
-                    <button class="indicator" data-slide="5" aria-label="Ir a slide 6"></button>
-                    <button class="indicator" data-slide="6" aria-label="Ir a slide 7"></button>
-                    <button class="indicator" data-slide="7" aria-label="Ir a slide 8"></button>
-                    <button class="indicator" data-slide="8" aria-label="Ir a slide 9"></button>
-                    <button class="indicator" data-slide="9" aria-label="Ir a slide 10"></button>
-                    <button class="indicator" data-slide="10" aria-label="Ir a slide 11"></button>
-                </div>
+            <div class="about-text">
+                <p>
+                    En MMC Sistemas Eléctricos de Potencia S.A. de C.V. transformamos tus proyectos en soluciones
+                    eléctricas seguras, eficientes y de alto rendimiento. Nos especializamos en el diseño,
+                    planificación y ejecución de instalaciones eléctricas a la medida, integrando tecnología de
+                    vanguardia e innovación en cada etapa del proceso.
+                </p>
+                <p>
+                    Nuestro compromiso es ofrecer sistemas eléctricos confiables y personalizados que impulsen la
+                    productividad de tu empresa, optimicen su operación y garanticen resultados duraderos y de alta
+                    calidad.
+                </p>
             </div>
         </div>
     </section>
 
     <!-- ========================================
-         SERVICES SECTION - Servicios ofrecidos
+         SERVICIOS
          ======================================== -->
     <section id="servicios" class="services-section">
         <div class="container">
-            <!-- Encabezado de sección -->
             <div class="section-header">
-                <div class="section-badge">SERVICIOS</div>
+                <span class="eyebrow">Servicios</span>
+                <h2>Nuestros servicios especializados</h2>
             </div>
 
-            <!-- Destacado de servicios principales -->
-            <div class="service-highlight">
-                <div class="service-highlight-content">
-                    <h3>Nuestros Servicios Especializados</h3>
+            <div class="service-grid">
+                <div class="service-text">
                     <p>
                         Diseño de proyectos de ingeniería eléctrica aérea o subterránea en media y baja tensión.
                         Incluimos memoria de cálculos, planos eléctricos en 2D y 3D, desglose de materiales y mano de
-                        obra,
-                        gestoría y trámites ante la Comisión Federal de Electricidad.
+                        obra, gestoría y trámites ante la Comisión Federal de Electricidad.
                     </p>
                     <p>
                         Nuestro objetivo es desarrollar e integrar sistemas de suministro y distribución de energía
@@ -368,178 +208,306 @@
                         instalación cumpla con los parámetros eléctricos permisibles como regulación de voltaje y
                         calidad de energía requeridos para su operación.
                     </p>
-                    <p style="margin-top: 20px; font-weight: 600;">El proyecto eléctrico contempla:</p>
-                    <ul>
+                </div>
+                <aside class="deliverables-card">
+                    <h3>El proyecto eléctrico contempla</h3>
+                    <ol class="deliverables">
                         <li>Diagrama unifilar y cuadro de cargas</li>
                         <li>Planos eléctricos en media y baja tensión</li>
                         <li>Memorias de cálculo en baja y media tensión</li>
                         <li>Desglose de mano de obra y lista de materiales</li>
                         <li>Gestoría ante CFE</li>
-                        <li>Dictamen Eléctrico UVIE</li>
-                    </ul>
-                </div>
+                        <li>Dictamen eléctrico UVIE</li>
+                    </ol>
+                </aside>
             </div>
 
-            <!-- Proceso de atención -->
+            <!-- Proceso -->
             <div class="process-section">
-                <h3>Proceso de Atención</h3>
+                <h3 class="subsection-title">Proceso de atención</h3>
                 <div class="process-grid">
-                    <div class="process-card">
-                        <h4>Análisis y Diseño Detallado</h4>
+                    <article class="process-card">
+                        <span class="process-num">01</span>
+                        <h4>Análisis y diseño detallado</h4>
                         <ul>
                             <li>Análisis exhaustivo de los requisitos eléctricos y especificaciones técnicas</li>
                             <li>Colaboración directa con los clientes para sistemas eficientes y funcionales</li>
                             <li>Optimización del consumo energético</li>
                         </ul>
-                    </div>
-                    <div class="process-card">
-                        <h4>Selección de Equipos y Materiales</h4>
+                    </article>
+                    <article class="process-card">
+                        <span class="process-num">02</span>
+                        <h4>Selección de equipos y materiales</h4>
                         <ul>
                             <li>Selección de equipos y materiales de alta calidad y normados</li>
                             <li>Compatibilidad con las necesidades específicas del proyecto</li>
                             <li>Confiabilidad y durabilidad aseguradas</li>
                         </ul>
-                    </div>
-                    <div class="process-card">
-                        <h4>Instalación y Puesta en Servicio</h4>
+                    </article>
+                    <article class="process-card">
+                        <span class="process-num">03</span>
+                        <h4>Instalación y puesta en servicio</h4>
                         <ul>
                             <li>Instalación segura por técnicos altamente capacitados</li>
                             <li>Pruebas y validaciones rigurosas</li>
                             <li>Arranque del sistema con funcionamiento óptimo desde el inicio</li>
                         </ul>
-                    </div>
-                    <div class="process-card">
-                        <h4>Mantenimiento y Soporte</h4>
+                    </article>
+                    <article class="process-card">
+                        <span class="process-num">04</span>
+                        <h4>Mantenimiento y soporte</h4>
                         <ul>
                             <li>Servicio de mantenimiento continuo post-instalación</li>
                             <li>Soporte técnico especializado</li>
                             <li>Seguridad y operatividad a largo plazo del sistema eléctrico</li>
                         </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Sección de mantenimiento y pruebas -->
-            <div class="maintenance-section">
-                <h3>Mantenimiento y Pruebas Eléctricas</h3>
-                <div class="maintenance-intro">
-                    <p>
-                        En MMC Sistemas Eléctricos de Potencia S.A. de C.V. contamos con un equipo altamente
-                        especializado en la ejecución de mantenimientos integrales y pruebas eléctricas avanzadas
-                        diseñadas para garantizar la continuidad operativa, seguridad y eficiencia de todo tipo de
-                        instalaciones eléctricas, desde proyectos residenciales, comerciales hasta infraestructura
-                        industrial.
-                    </p>
-                </div>
-
-                <div class="maintenance-grid">
-                    <div class="maintenance-cards">
-                        <h2 class="maintenance-titles">
-                            Mantenimiento
-                        </h2>
-                        <div class="maintenance-card">
-                            <h4>Mantenimiento Predictivo</h4>
-                            <p>Emplea tecnologías especializadas como analizadores de red, medición de armónicos,
-                                monitoreo
-                                continuo de variables eléctricas y software de diagnóstico para identificar tendencias
-                                de
-                                fallo y evitar paros no programados. Este enfoque permite prolongar la vida útil de
-                                transformadores, tableros, interruptores, conexiones y sistemas de distribución.</p>
-                        </div>
-                        <div class="maintenance-card">
-                            <h4>Mantenimiento Preventivo</h4>
-                            <p>Enfocado en la detección temprana de fallas mediante inspecciones programadas, análisis
-                                térmicos y diagnósticos eléctricos que permiten anticipar riesgos y optimizar el
-                                rendimiento
-                                de los equipos.</p>
-                        </div>
-                        <div class="maintenance-card">
-                            <h4>Mantenimiento Correctivo</h4>
-                            <p>Actuando de manera inmediata ante emergencias o anomalías críticas para restablecer el
-                                servicio de forma segura, conforme a las normas vigentes y mejores prácticas del sector.
-                            </p>
-                        </div>
-                    </div>
-                    <div class="maintenance-types">
-                        <h2 class="trial-types">Pruebas</h2>
-                        <div class="maintenance-card">
-                            <h4>Pruebas de Resistencia de Aislamiento (Megger)</h4>
-                            <p>Verifica que los aislamientos del transformador bajo prueba cumplen con la resistencia
-                                mínima
-                                soportable bajo la operación a la que serán sometidos, así como de comprobar la no
-                                inadecuada conexión entre sus devanados y tierra para avalar un buen diseño del producto
-                                y
-                                que no exista defectos en el mismo.</p>
-                        </div>
-                        <div class="maintenance-card">
-                            <h4>Relación de Transformación (TTR)</h4>
-                            <p>Verifica la precisión de la relación de vueltas entre los devanados primario y
-                                secundario,
-                                garantizando el funcionamiento correcto y la confiabilidad del equipo. Comprueba que no
-                                existan cortocircuitos entre espiras, fallas en cambiadores de tomas o conexiones de
-                                boquillas, asegurando que la transformación de voltaje cumpla con la placa de datos, con
-                                una
-                                tolerancia típica menor al 0.5%.</p>
-                        </div>
-                        <div class="maintenance-card">
-                            <h4>Termografía Infrarroja</h4>
-                            <p>Detección temprana de puntos calientes o sobrecargas mediante cámaras infrarrojas de alta
-                                resolución, minimizando riesgos de incendio o interrupción de servicio.</p>
-                        </div>
-                        <div class="maintenance-card">
-                            <h4>Limpieza Técnica</h4>
-                            <p>Limpieza técnica especializada para prevenir cortocircuitos por humedad o suciedad en
-                                instalaciones eléctricas.</p>
-                        </div>
-
-                    </div>
-
-                </div>
-
-                <div class="maintenance-footer">
-                    <p>En MMC Sistemas Eléctricos de Potencia S.A. de C.V. transformamos el mantenimiento eléctrico en
-                        una inversión estratégica que impulsa la productividad, confiabilidad y crecimiento de tu
-                        empresa.</p>
+                    </article>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- ========================================
-         NORMATECA SECTION - Normatividad CFE
+         MANTENIMIENTO Y PRUEBAS
+         ======================================== -->
+    <section class="maintenance-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="eyebrow">Mantenimiento y pruebas</span>
+                <h2>Mantenimiento y pruebas eléctricas</h2>
+                <p class="section-description">
+                    Contamos con un equipo altamente especializado en la ejecución de mantenimientos integrales y
+                    pruebas eléctricas avanzadas diseñadas para garantizar la continuidad operativa, seguridad y
+                    eficiencia de todo tipo de instalaciones eléctricas, desde proyectos residenciales y comerciales
+                    hasta infraestructura industrial.
+                </p>
+            </div>
+
+            <div class="maintenance-grid">
+                <div class="maintenance-col">
+                    <h3 class="col-title">Mantenimiento</h3>
+                    <div class="maintenance-item">
+                        <h4>Mantenimiento predictivo</h4>
+                        <p>Emplea tecnologías especializadas como analizadores de red, medición de armónicos, monitoreo
+                            continuo de variables eléctricas y software de diagnóstico para identificar tendencias de
+                            fallo y evitar paros no programados. Este enfoque permite prolongar la vida útil de
+                            transformadores, tableros, interruptores, conexiones y sistemas de distribución.</p>
+                    </div>
+                    <div class="maintenance-item">
+                        <h4>Mantenimiento preventivo</h4>
+                        <p>Enfocado en la detección temprana de fallas mediante inspecciones programadas, análisis
+                            térmicos y diagnósticos eléctricos que permiten anticipar riesgos y optimizar el rendimiento
+                            de los equipos.</p>
+                    </div>
+                    <div class="maintenance-item">
+                        <h4>Mantenimiento correctivo</h4>
+                        <p>Actuando de manera inmediata ante emergencias o anomalías críticas para restablecer el
+                            servicio de forma segura, conforme a las normas vigentes y mejores prácticas del sector.</p>
+                    </div>
+                </div>
+                <div class="maintenance-col">
+                    <h3 class="col-title">Pruebas</h3>
+                    <div class="maintenance-item">
+                        <h4>Pruebas de resistencia de aislamiento (Megger)</h4>
+                        <p>Verifica que los aislamientos del transformador bajo prueba cumplen con la resistencia mínima
+                            soportable bajo la operación a la que serán sometidos, y comprueba que no exista una conexión
+                            inadecuada entre sus devanados y tierra, para avalar un buen diseño del producto y que no
+                            existan defectos en el mismo.</p>
+                    </div>
+                    <div class="maintenance-item">
+                        <h4>Relación de transformación (TTR)</h4>
+                        <p>Verifica la precisión de la relación de vueltas entre los devanados primario y secundario,
+                            garantizando el funcionamiento correcto y la confiabilidad del equipo. Comprueba que no
+                            existan cortocircuitos entre espiras, fallas en cambiadores de tomas o conexiones de
+                            boquillas, asegurando que la transformación de voltaje cumpla con la placa de datos, con una
+                            tolerancia típica menor al 0.5%.</p>
+                    </div>
+                    <div class="maintenance-item">
+                        <h4>Termografía infrarroja</h4>
+                        <p>Detección temprana de puntos calientes o sobrecargas mediante cámaras infrarrojas de alta
+                            resolución, minimizando riesgos de incendio o interrupción de servicio.</p>
+                    </div>
+                    <div class="maintenance-item">
+                        <h4>Limpieza técnica</h4>
+                        <p>Limpieza técnica especializada para prevenir cortocircuitos por humedad o suciedad en
+                            instalaciones eléctricas.</p>
+                    </div>
+                </div>
+            </div>
+
+            <blockquote class="maintenance-quote">
+                Transformamos el mantenimiento eléctrico en una inversión estratégica que impulsa la productividad,
+                confiabilidad y crecimiento de tu empresa.
+            </blockquote>
+        </div>
+    </section>
+
+    <!-- ========================================
+         PROYECTOS (carrusel)
+         ======================================== -->
+    <section id="proyectos" class="carousel-section">
+        <div class="container">
+            <div class="section-header section-header-row">
+                <div>
+                    <span class="eyebrow eyebrow-light">Galería</span>
+                    <h2>Nuestros proyectos</h2>
+                </div>
+                <p class="section-description">Conoce nuestros trabajos en instalaciones eléctricas.</p>
+            </div>
+
+            <div class="carousel-container">
+                <div class="carousel-wrapper">
+                    <div class="carousel-track" id="carouselTrack">
+                        <div class="carousel-slide active">
+                            <img src="assets/images/proyecto-1.jpg" alt="Instalación de cable subterráneo AL-XLP-1/0"
+                                loading="lazy">
+                            <div class="carousel-caption"><span>01</span>
+                                <h3>Instalación de cable subterráneo AL-XLP-1/0</h3>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="assets/images/proyecto-2.jpg"
+                                alt="Instalación de concentración de medidores en baja tensión" loading="lazy">
+                            <div class="carousel-caption"><span>02</span>
+                                <h3>Instalación de concentración de medidores en baja tensión</h3>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="assets/images/proyecto-3.jpg"
+                                alt="Instalación de equipo seccionador en media tensión" loading="lazy">
+                            <div class="carousel-caption"><span>03</span>
+                                <h3>Instalación de equipo seccionador en media tensión</h3>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="assets/images/proyecto-4.jpg" alt="Termografía infrarroja" loading="lazy">
+                            <div class="carousel-caption"><span>04</span>
+                                <h3>Termografía infrarroja</h3>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="assets/images/proyecto-5.jpg"
+                                alt="Instalación de transición aéreo-subterránea en media tensión 23 kV" loading="lazy">
+                            <div class="carousel-caption"><span>05</span>
+                                <h3>Instalación de transición aéreo-subterránea en media tensión 23 kV</h3>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="assets/images/proyecto-6.jpg"
+                                alt="Instalación de equipo compacto de medición en media tensión" loading="lazy">
+                            <div class="carousel-caption"><span>06</span>
+                                <h3>Instalación de equipo compacto de medición en media tensión</h3>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="assets/images/proyecto-7.jpg"
+                                alt="Instalación de transformador trifásico tipo pedestal" loading="lazy">
+                            <div class="carousel-caption"><span>07</span>
+                                <h3>Instalación de transformador trifásico tipo pedestal</h3>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="assets/images/proyecto-8.jpg"
+                                alt="Maniobra para la instalación de transformador trifásico tipo poste" loading="lazy">
+                            <div class="carousel-caption"><span>08</span>
+                                <h3>Maniobra para la instalación de transformador trifásico tipo poste</h3>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="assets/images/proyecto-9.jpg"
+                                alt="Maniobra para realizar libranza de transición aéreo-subterránea" loading="lazy">
+                            <div class="carousel-caption"><span>09</span>
+                                <h3>Maniobra para realizar libranza de transición aéreo-subterránea</h3>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="assets/images/proyecto-10.jpg" alt="Instalación de transformador tipo seco 440 V"
+                                loading="lazy">
+                            <div class="carousel-caption"><span>10</span>
+                                <h3>Instalación de transformador tipo seco 440 V</h3>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <img src="assets/images/proyecto-11.jpg"
+                                alt="Instalación de soportes y charola portacables para baja y media tensión"
+                                loading="lazy">
+                            <div class="carousel-caption"><span>11</span>
+                                <h3>Instalación de soportes y charola portacables para baja y media tensión</h3>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="carousel-controls">
+                    <div class="carousel-indicators" id="carouselIndicators">
+                        <button class="indicator active" data-slide="0" aria-label="Ir a proyecto 1"></button>
+                        <button class="indicator" data-slide="1" aria-label="Ir a proyecto 2"></button>
+                        <button class="indicator" data-slide="2" aria-label="Ir a proyecto 3"></button>
+                        <button class="indicator" data-slide="3" aria-label="Ir a proyecto 4"></button>
+                        <button class="indicator" data-slide="4" aria-label="Ir a proyecto 5"></button>
+                        <button class="indicator" data-slide="5" aria-label="Ir a proyecto 6"></button>
+                        <button class="indicator" data-slide="6" aria-label="Ir a proyecto 7"></button>
+                        <button class="indicator" data-slide="7" aria-label="Ir a proyecto 8"></button>
+                        <button class="indicator" data-slide="8" aria-label="Ir a proyecto 9"></button>
+                        <button class="indicator" data-slide="9" aria-label="Ir a proyecto 10"></button>
+                        <button class="indicator" data-slide="10" aria-label="Ir a proyecto 11"></button>
+                    </div>
+                    <div class="carousel-arrows">
+                        <button class="carousel-button" id="carouselPrev" aria-label="Proyecto anterior">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M15 18l-6-6 6-6" />
+                            </svg>
+                        </button>
+                        <button class="carousel-button" id="carouselNext" aria-label="Proyecto siguiente">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path d="M9 18l6-6-6-6" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========================================
+         NORMATECA / CFE
          ======================================== -->
     <section id="normateca" class="normateca-section">
         <div class="container">
-            <div class="section-header">
-                <div class="section-badge">NORMATIVIDAD CFE</div>
-                <h2>Atenciones de Obras Menores CFE</h2>
-                <p class="section-description">Gestión completa de trámites y supervisión de obras ante la Comisión
-                    Federal de Electricidad</p>
-
-                <!--Inicio de modal para-->
-                <button id="abrir-modal-normateca" class="btn btn-primary"
-                    style="margin-top: 24px; display: inline-flex;">
-                    Ver Normateca
-                </button>
+            <div class="cfe-top">
+                <div>
+                    <span class="eyebrow">Normatividad CFE</span>
+                    <h2>Atenciones de obras menores CFE</h2>
+                    <p class="section-description">Gestión completa de trámites y supervisión de obras ante la
+                        Comisión Federal de Electricidad.</p>
+                    <button id="abrir-modal-normateca" class="btn btn-primary">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                        </svg>
+                        Consultar Normateca
+                    </button>
+                </div>
+                <div class="cfe-intro">
+                    <p>
+                        Se considerarán SSEEBRA de obra menor aquellas que involucren la instalación de hasta dos
+                        transformadores de distribución que serán propiedad de CFE Distribución, la construcción de
+                        hasta 1,000 metros en media tensión de las Redes Generales de Distribución (RGD) o una demanda
+                        menor a 1 MW.
+                    </p>
+                    <p>
+                        Así mismo, se considerarán SSEEBRA de incremento de demanda y modificación de instalaciones de
+                        las RGD, solicitudes de obra menor.
+                    </p>
+                </div>
             </div>
 
-            <div class="cfe-intro">
-                <p>
-                    Se considerarán SSEEBRA de obra menor aquellas que involucren la instalación de hasta dos
-                    transformadores de distribución que serán propiedad de CFE Distribución, la construcción de hasta
-                    1,000 metros en media tensión de las Redes Generales de Distribución (RGD) o una demanda menor a 1
-                    MW.
-                </p>
-                <p>
-                    Así mismo, se considerarán SSEEBRA de incremento de demanda y modificación de instalaciones de las
-                    RGD, solicitudes de obra menor.
-                </p>
-            </div>
-
-            <!-- Proceso de CFE en 5 fases -->
-            <div class="cfe-process">
-                <div class="phase-card">
-                    <div class="phase-label">FASE 1</div>
+            <ol class="cfe-process">
+                <li class="phase-card">
+                    <span class="phase-label">Fase 1</span>
                     <h4>Solicitud SSEEBRA</h4>
                     <p>Se entrega oficio de presupuesto de obra derivado de la solicitud de servicio de energía
                         eléctrica bajo el régimen de aportaciones (formato 1), incluyendo proyecto en plano
@@ -547,70 +515,118 @@
                     <ul>
                         <li>Presentar el proyecto</li>
                     </ul>
-                </div>
-
-                <div class="phase-card">
-                    <div class="phase-label">FASE 2</div>
-                    <h4>Emisión de Aprobación</h4>
+                </li>
+                <li class="phase-card">
+                    <span class="phase-label">Fase 2</span>
+                    <h4>Emisión de aprobación</h4>
                     <p>Se emite oficio de aprobación del proyecto presentado ante CFE.</p>
-                </div>
-
-                <div class="phase-card">
-                    <div class="phase-label">FASE 3</div>
-                    <h4>Pago de Aportaciones</h4>
+                </li>
+                <li class="phase-card">
+                    <span class="phase-label">Fase 3</span>
+                    <h4>Pago de aportaciones</h4>
                     <ul>
                         <li>Inicio de obras</li>
                         <li>Designación del supervisor de obra</li>
                     </ul>
-                </div>
-
-                <div class="phase-card">
-                    <div class="phase-label">FASE 4</div>
-                    <h4>Supervisión de Obras</h4>
+                </li>
+                <li class="phase-card">
+                    <span class="phase-label">Fase 4</span>
+                    <h4>Supervisión de obras</h4>
                     <p>Se supervisa la construcción de la obra conforme al proyecto aprobado y se abre registro de
                         supervisión de obra.</p>
                     <ul>
-                        <li>Supervisión del Proyecto</li>
+                        <li>Supervisión del proyecto</li>
                         <li>Se corrigen las anomalías relevantes observadas por el supervisor de obra de CFE</li>
                     </ul>
-                </div>
-
-                <div class="phase-card">
-                    <div class="phase-label">FASE 5</div>
-                    <h4>Entrega Recepción</h4>
+                </li>
+                <li class="phase-card">
+                    <span class="phase-label">Fase 5</span>
+                    <h4>Entrega-recepción</h4>
                     <p>Se formula y formaliza acta de entrega-recepción y emite oficio para contratación del servicio.
                     </p>
-                </div>
-            </div>
+                </li>
+            </ol>
 
-            <!-- Información de tiempo de atención -->
             <div class="info-card">
-                <h4>⏱️ Tiempo de Atención</h4>
-                <p>Se establecerán, conforme a los lineamientos emitidos por parte de la Dirección General de CFE
-                    Distribución, 5 y 10 días hábiles como plazos máximos de atención de SSEEBRA que requieran la
-                    construcción de obras menores o mayores respectivamente, y 20 días para las que requieran obtener la
-                    opinión técnica del CENACE.</p>
+                <div class="info-icon" aria-hidden="true">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M12 6v6l4 2" />
+                    </svg>
+                </div>
+                <div>
+                    <h4>Tiempo de atención</h4>
+                    <p>Se establecerán, conforme a los lineamientos emitidos por parte de la Dirección General de CFE
+                        Distribución, 5 y 10 días hábiles como plazos máximos de atención de SSEEBRA que requieran la
+                        construcción de obras menores o mayores respectivamente, y 20 días para las que requieran
+                        obtener la opinión técnica del CENACE.</p>
+                </div>
             </div>
         </div>
     </section>
 
     <!-- ========================================
-         QUOTE SECTION - Solicitud de cotización
+         COTIZACIÓN + CONTACTO
          ======================================== -->
     <section id="cotizacion" class="quote-section">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-badge">COTIZACIÓN</div>
-                <h2>Solicitar Cotización</h2>
+        <div class="container quote-grid">
+            <div class="quote-info" id="contacto">
+                <span class="eyebrow eyebrow-light">Cotización</span>
+                <h2>Hablemos de su proyecto</h2>
                 <p class="section-description">¿Tienes alguna pregunta? Escríbenos y nos pondremos en contacto contigo
-                    en menos de 24 horas</p>
+                    en menos de 24 horas.</p>
+
+                <ul class="contact-list">
+                    <li>
+                        <span class="contact-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <rect x="2" y="4" width="20" height="16" rx="2" />
+                                <path d="m2 7 10 6 10-6" />
+                            </svg>
+                        </span>
+                        <div>
+                            <small>Correo</small>
+                            <a href="mailto:mccsistemaselectricos@outlook.com">mccsistemaselectricos@outlook.com</a>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="contact-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <path
+                                    d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                            </svg>
+                        </span>
+                        <div>
+                            <small>Teléfono</small>
+                            <a href="tel:+525569067198">55 6906 7198</a>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="contact-icon" aria-hidden="true">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="2" y1="12" x2="22" y2="12" />
+                                <path
+                                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                            </svg>
+                        </span>
+                        <div>
+                            <small>Web</small>
+                            <span>www.mccsep.com.mx</span>
+                        </div>
+                    </li>
+                </ul>
             </div>
 
             <div class="quote-form-container">
                 <form class="quote-form" id="quoteForm">
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="nombre">Nombre Completo *</label>
+                            <label for="nombre">Nombre completo *</label>
                             <input type="text" id="nombre" name="nombre" required placeholder="Juan Pérez">
                         </div>
                         <div class="form-group">
@@ -618,10 +634,9 @@
                             <input type="text" id="empresa" name="empresa" placeholder="Nombre de la empresa">
                         </div>
                     </div>
-
                     <div class="form-row">
                         <div class="form-group">
-                            <label for="email">Correo Electrónico *</label>
+                            <label for="email">Correo electrónico *</label>
                             <input type="email" id="email" name="email" required placeholder="correo@ejemplo.com">
                         </div>
                         <div class="form-group">
@@ -629,9 +644,8 @@
                             <input type="tel" id="telefono" name="telefono" required placeholder="55 1234 5678">
                         </div>
                     </div>
-
                     <div class="form-group">
-                        <label for="servicio">Tipo de Servicio *</label>
+                        <label for="servicio">Tipo de servicio *</label>
                         <select id="servicio" name="servicio" required>
                             <option value="">Seleccione un servicio</option>
                             <option value="instalacion">Instalación Eléctrica</option>
@@ -643,13 +657,11 @@
                             <option value="otro">Otro</option>
                         </select>
                     </div>
-
                     <div class="form-group">
-                        <label for="mensaje">Descripción del Proyecto *</label>
+                        <label for="mensaje">Descripción del proyecto *</label>
                         <textarea id="mensaje" name="mensaje" rows="5" required
                             placeholder="Describe tu proyecto y necesidades específicas..."></textarea>
                     </div>
-
                     <button type="submit" class="btn btn-primary btn-full">
                         Enviar por WhatsApp
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -663,78 +675,29 @@
     </section>
 
     <!-- ========================================
-         CONTACT SECTION - Información de contacto
-         ======================================== -->
-    <section id="contacto" class="contact-section">
-        <div class="container">
-            <div class="section-header">
-                <div class="section-badge">CONTACTO</div>
-                <h2>¡Gracias!</h2>
-                <p class="section-description">¿Tienes alguna pregunta? Escríbenos</p>
-            </div>
-
-            <div class="contact-grid">
-                <div class="contact-card">
-                    <div class="contact-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" aria-hidden="true">
-                            <rect x="2" y="4" width="20" height="16" rx="2" />
-                            <path d="m2 7 10 6 10-6" />
-                        </svg>
-                    </div>
-                    <h4>Email</h4>
-                    <p><a href="mailto:mccsistemaselectricos@outlook.com">mccsistemaselectricos@outlook.com</a></p>
-                </div>
-                <div class="contact-card">
-                    <div class="contact-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" aria-hidden="true">
-                            <circle cx="12" cy="12" r="10" />
-                            <line x1="2" y1="12" x2="22" y2="12" />
-                            <path
-                                d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-                        </svg>
-                    </div>
-                    <h4>Web</h4>
-                    <p>www.mccsep.com.mx</p>
-                </div>
-                <div class="contact-card">
-                    <div class="contact-icon">
-                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2" aria-hidden="true">
-                            <path
-                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-                        </svg>
-                    </div>
-                    <h4>Teléfono</h4>
-                    <p><a href="tel:+525569067198">55 6906 7198</a></p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ========================================
-         FOOTER - Pie de página
+         FOOTER
          ======================================== -->
     <footer class="footer" role="contentinfo">
         <div class="container">
             <div class="footer-content">
-                <div class="footer-section">
-                    <h4>MMC Sistemas Eléctricos de Potencia</h4>
-                    <p>Soluciones Eléctricas Inteligentes</p>
-                    <p style="margin-top: 16px;">Especialistas en proyectos de ingeniería eléctrica con experiencia en
-                        el sector energético mexicano.</p>
-                    <p style="margin-top: 12px;">Responsable: C.P. Alma Lucero Cinto Mejía</p>
+                <div class="footer-section footer-brand">
+                    <img src="/assets/images/LogoOFC.png" alt="Logo MMC" class="footer-logo">
+                    <div>
+                        <h4>MMC Sistemas Eléctricos de Potencia</h4>
+                        <p>Soluciones eléctricas inteligentes. Especialistas en proyectos de ingeniería eléctrica con
+                            experiencia en el sector energético mexicano.</p>
+                        <p class="footer-resp">Responsable: C.P. Alma Lucero Cinto Mejía</p>
+                    </div>
                 </div>
                 <div class="footer-section">
                     <h4>Servicios</h4>
                     <ul>
-                        <li>Instalaciones Eléctricas</li>
-                        <li>Mantenimiento Integral</li>
-                        <li>Diseño de Proyectos</li>
+                        <li>Instalaciones eléctricas</li>
+                        <li>Mantenimiento integral</li>
+                        <li>Diseño de proyectos</li>
                         <li>Gestión CFE</li>
-                        <li>Pruebas Eléctricas</li>
-                        <li>Termografía Infrarroja</li>
+                        <li>Pruebas eléctricas</li>
+                        <li>Termografía infrarroja</li>
                     </ul>
                 </div>
                 <div class="footer-section">
@@ -744,6 +707,7 @@
                         </li>
                         <li><a href="tel:+525569067198">55 6906 7198</a></li>
                         <li>www.mccsep.com.mx</li>
+                        <li>RFC: MSE2602204C3</li>
                     </ul>
                 </div>
             </div>
@@ -753,7 +717,7 @@
         </div>
     </footer>
 
-    <!--Sección del modal para NORMATECA-->
+    <!-- Modal NORMATECA (se llena desde normateca.js) -->
     <div id="modal-normateca" class="normateca-modal">
         <div class="normateca-content">
             <span id="cerrar-modal-normateca" class="close">&times;</span>
@@ -761,10 +725,8 @@
         </div>
     </div>
 
-    <!-- Scripts -->
     <script src="assets/js/index.js"></script>
     <script src="assets/js/normateca.js"></script>
-
 </body>
 
 </html>
