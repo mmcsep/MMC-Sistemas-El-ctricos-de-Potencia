@@ -695,7 +695,7 @@ details[open] > summary::after {
     margin-top: 16px;
     font-size: 1.125rem;
     color: var(--gris);
-    max-width: 48ch;
+    max-width: 58ch;
 }
 
 /* Resumen: clasificación y plazos */
@@ -1788,35 +1788,44 @@ body.dialog-open {
 }
 
 
-/* ===== PÁRRAFOS JUSTIFICADOS ===== */
+/* ===== PÁRRAFOS JUSTIFICADOS =====
+   Justificado sin división de palabras en pantallas anchas.
+   En celular y tabletas el texto se alinea a la izquierda para evitar huecos. */
 p,
 .spec p,
 .svc-lead,
 .step-text {
-    text-align: justify;
-    text-justify: inter-word;
-    -webkit-hyphens: auto;
-    hyphens: auto;
+    text-align: left;
+    -webkit-hyphens: manual;
+    hyphens: manual;
 }
 
 /* códigos técnicos: nunca se dividen */
 .code {
     white-space: nowrap;
-    -webkit-hyphens: none;
-    hyphens: none;
 }
 
-/* textos cortos o etiquetas: se quedan alineados a la izquierda */
-.sum-time,
-.sum-label,
-.step-who,
-.step-cap .step-text,
-.form-note,
-.footer-bottom,
-.hero-social span {
-    text-align: left;
-    -webkit-hyphens: manual;
-    hyphens: manual;
+@media (min-width: 901px) {
+    p,
+    .spec p,
+    .svc-lead,
+    .step-text {
+        text-align: justify;
+        text-justify: inter-word;
+    }
+
+    /* textos cortos, etiquetas y columnas angostas: a la izquierda */
+    .sum-time,
+    .sum-label,
+    .step-who,
+    .step-cap .step-text,
+    .form-note,
+    .footer-bottom,
+    .hero-social span,
+    .service > p,
+    .sum-text {
+        text-align: left;
+    }
 }
 
 /* ===== NORMATECA (ventana) ===== */
