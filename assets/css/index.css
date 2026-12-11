@@ -254,7 +254,7 @@ section {
     align-items: center;
     justify-content: space-between;
     gap: 24px;
-    height: 96px;
+    height: 112px;
 }
 
 .logo {
@@ -265,7 +265,7 @@ section {
 }
 
 .logo-img {
-    height: 72px;
+    height: 86px;
     width: auto;
 }
 
@@ -278,14 +278,14 @@ section {
 }
 
 .logo-text strong {
-    font-size: 1rem;
+    font-size: 1.125rem;
     font-weight: 650;
     font-stretch: 88%;
     color: var(--tinta);
 }
 
 .logo-text small {
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     color: var(--gris);
 }
 
@@ -382,8 +382,8 @@ section {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    min-height: min(800px, calc(100vh - 96px));
-    padding-top: 56px;
+    min-height: min(780px, calc(100vh - 112px));
+    padding-top: 96px;
     padding-bottom: 40px;
 }
 
@@ -980,7 +980,7 @@ details[open] > summary::after {
         flex-direction: column;
         align-items: stretch;
         gap: 2px;
-        padding: 100px 24px 24px;
+        padding: 124px 24px 24px;
         background: var(--blanco);
         border-left: 1px solid var(--linea);
         box-shadow: -20px 0 60px rgba(7, 29, 16, 0.2);
@@ -1200,17 +1200,6 @@ details[open] > summary::after {
 }
 
 
-/* ===== LOGO EN PORTADA ===== */
-.hero-logo {
-    width: 210px;
-    height: auto;
-    padding: 14px 20px;
-    margin-bottom: 32px;
-    background: #fff;
-    border-radius: 6px;
-    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
-}
-
 /* ===== REDES SOCIALES ===== */
 .social {
     display: flex;
@@ -1318,20 +1307,13 @@ details[open] > summary::after {
     }
 }
 
-@media (max-width: 900px) {
-    .hero-logo {
-        width: 190px;
-        margin-bottom: 28px;
-    }
-}
-
 @media (max-width: 640px) {
     .logo-img {
-        height: 52px;
+        height: 58px;
     }
 
     .nav-content {
-        height: 76px;
+        height: 82px;
     }
 
     .social-big .social-btn {
