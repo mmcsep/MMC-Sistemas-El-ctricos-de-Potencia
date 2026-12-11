@@ -270,20 +270,24 @@ a.info-item:hover {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 76px;
+    height: 86px;
     gap: 24px;
 }
 
 .logo {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 14px;
+}
+
+.logo-text {
+    padding-left: 14px;
+    border-left: 1px solid var(--line);
 }
 
 .logo-img {
-    width: 52px;
-    height: 52px;
-    object-fit: contain;
+    height: 60px;
+    width: auto;
 }
 
 .logo-text {
@@ -1087,18 +1091,17 @@ a.info-item:hover {
 
 .footer-brand {
     display: flex;
-    gap: 18px;
+    flex-direction: column;
+    gap: 22px;
     align-items: flex-start;
 }
 
 .footer-logo {
-    width: 64px;
-    height: 64px;
-    object-fit: contain;
+    width: 200px;
+    height: auto;
     background: #fff;
-    border-radius: 10px;
-    padding: 4px;
-    flex-shrink: 0;
+    border-radius: 12px;
+    padding: 14px 18px;
 }
 
 .footer h4 {
@@ -1276,8 +1279,11 @@ a.info-item:hover {
     }
 
     .logo-img {
-        width: 44px;
         height: 44px;
+    }
+
+    .logo-text {
+        padding-left: 10px;
     }
 
     .nav-content {
