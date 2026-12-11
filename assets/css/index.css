@@ -483,8 +483,7 @@ details summary::-webkit-details-marker {
 }
 
 .service summary::after,
-.spec summary::after,
-.cfe-details summary::after {
+.spec summary::after {
     content: '';
     width: 10px;
     height: 10px;
@@ -693,92 +692,211 @@ details[open] > summary::after {
     max-width: 48ch;
 }
 
-.phases {
-    display: grid;
-    grid-template-columns: repeat(5, 1fr);
-    gap: 24px;
-    counter-reset: fase;
+/* Procedimientos CFE (obra menor / obra mayor) */
+.proc-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--linea);
 }
 
-.phases li {
-    counter-increment: fase;
-    position: relative;
-    padding-top: 60px;
+.proc-tabs {
+    display: inline-flex;
+    padding: 4px;
+    background: var(--piedra);
+    border-radius: 6px;
 }
 
-.phases li::before {
-    content: counter(fase);
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 1;
-    width: 40px;
-    height: 40px;
-    display: grid;
-    place-items: center;
-    font-weight: 700;
-    color: #fff;
+.proc-tab {
+    padding: 12px 26px;
+    font-family: var(--font);
+    font-size: 1rem;
+    font-weight: 650;
+    color: var(--gris);
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+
+.proc-tab:hover {
+    color: var(--verde);
+}
+
+.proc-tab[aria-selected="true"] {
     background: var(--verde);
-    border-radius: 50%;
+    color: #fff;
 }
 
-.phases li::after {
-    content: '';
-    position: absolute;
-    top: 19px;
-    left: 40px;
-    right: -24px;
-    height: 2px;
-    background: var(--linea);
-}
-
-.phases li:last-child::after {
-    display: none;
-}
-
-.phases h4 {
-    margin-bottom: 6px;
-}
-
-.phases p {
+.proc-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
     font-size: 0.9375rem;
     color: var(--gris);
 }
 
-.cfe-details {
-    margin-top: 72px;
-    border-top: 1px solid var(--linea);
-}
-
-.cfe-details details {
-    border-bottom: 1px solid var(--linea);
-}
-
-.cfe-details summary {
+.proc-legend li {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 22px 0;
-    font-size: 1.125rem;
-    font-weight: 650;
+    gap: 8px;
 }
 
-.cfe-details summary::after {
-    color: var(--verde);
+.proc-legend li::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    border: 2px solid var(--verde);
 }
 
-.cfe-details p {
-    padding-bottom: 14px;
-    color: var(--gris);
+.proc-legend .lg-cfe::before {
+    background: var(--verde);
 }
 
-.cfe-details p:last-child {
+.proc + .proc {
+    margin-top: 64px;
+}
+
+.proc[hidden] {
+    display: none;
+}
+
+.proc-title {
+    margin-bottom: 24px;
+    font-size: 1.3125rem;
+}
+
+/* con las pestañas activas el título ya lo dice la pestaña */
+.js-tabs .proc-title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+}
+
+.js-tabs .proc + .proc {
+    margin-top: 0;
+}
+
+.proc-steps {
+    max-width: 880px;
+}
+
+.step {
+    position: relative;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 20px;
     padding-bottom: 24px;
 }
 
-.cfe-details strong {
+/* línea que une las actividades */
+.step::before {
+    content: '';
+    position: absolute;
+    top: 44px;
+    bottom: 0;
+    left: 21px;
+    width: 2px;
+    background: var(--linea);
+}
+
+.step:last-child::before {
+    display: none;
+}
+
+.step-n {
+    position: relative;
+    z-index: 1;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    font-weight: 700;
+    color: var(--verde);
+    background: var(--blanco);
+    border: 2px solid var(--verde);
+    border-radius: 50%;
+    font-variant-numeric: tabular-nums;
+}
+
+.step-cfe .step-n {
+    color: #fff;
+    background: var(--verde);
+}
+
+.step-body {
+    padding-top: 2px;
+}
+
+.step-who {
+    font-size: 0.875rem;
+    font-weight: 650;
+    color: var(--gris);
+}
+
+.step-cfe .step-who {
+    color: var(--verde);
+}
+
+.step-text {
+    font-size: 1.0625rem;
     color: var(--tinta);
+}
+
+/* Inicio y fin de trámite */
+.step-cap {
+    padding-bottom: 20px;
+}
+
+.step-cap .step-n {
+    color: var(--gris);
+    border-color: var(--linea);
+    background: var(--piedra);
+}
+
+.step-cap .step-body {
+    display: flex;
+    align-items: center;
+    padding-top: 0;
+}
+
+.step-cap .step-text {
+    font-weight: 650;
+    color: var(--gris);
+}
+
+/* Actividades con decisión (sí / no) */
+/* las decisiones se marcan con número cuadrado */
+.step-decision .step-n {
+    border-radius: 8px;
+}
+
+.step-branches {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.step-branches li {
+    padding: 10px 14px;
+    font-size: 0.9375rem;
+    color: var(--tinta);
+    background: var(--piedra);
+    border-left: 3px solid var(--hoja);
+    border-radius: 0 var(--r) var(--r) 0;
+}
+
+.step-branches li + li {
+    border-left-color: var(--gris);
 }
 
 /* ===== COTIZACIÓN ===== */
@@ -1026,23 +1144,6 @@ details[open] > summary::after {
         aspect-ratio: 4 / 3;
     }
 
-    .phases {
-        grid-template-columns: 1fr;
-        gap: 0;
-    }
-
-    .phases li {
-        padding: 6px 0 28px 64px;
-    }
-
-    .phases li::after {
-        top: 40px;
-        bottom: 0;
-        left: 19px;
-        right: auto;
-        width: 2px;
-        height: auto;
-    }
 }
 
 @media (max-width: 900px) {
@@ -1111,6 +1212,39 @@ details[open] > summary::after {
 @media (max-width: 640px) {
     .container {
         padding: 0 20px;
+    }
+
+    .proc-tabs {
+        display: flex;
+        width: 100%;
+    }
+
+    .proc-tab {
+        flex: 1 1 50%;
+        padding: 12px 10px;
+    }
+
+    .step {
+        grid-template-columns: 38px 1fr;
+        gap: 14px;
+    }
+
+    .step-n {
+        width: 38px;
+        height: 38px;
+    }
+
+    .step::before {
+        top: 38px;
+        left: 18px;
+    }
+
+    .step-text {
+        font-size: 1rem;
+    }
+
+    .step-branches {
+        grid-template-columns: 1fr;
     }
 
     .nav-content {

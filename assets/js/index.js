@@ -242,6 +242,37 @@ function initHeaderShadow() {
     });
 }
 
+// ===== 6. PESTAÑAS DE PROCEDIMIENTOS CFE =====
+function initProcTabs() {
+    const tabs = Array.from(document.querySelectorAll('.proc-tab'));
+    if (!tabs.length) return;
+    document.documentElement.classList.add('js-tabs');
+
+    function select(tab, focus) {
+        tabs.forEach(t => {
+            const on = t === tab;
+            t.setAttribute('aria-selected', on ? 'true' : 'false');
+            t.tabIndex = on ? 0 : -1;
+            const panel = document.getElementById(t.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !on;
+        });
+        if (focus) tab.focus();
+    }
+
+    tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => select(tab, false));
+        tab.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+                e.preventDefault();
+                const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length];
+                select(next, true);
+            }
+        });
+    });
+
+    select(tabs[0], false);
+}
+
 // ===== INICIALIZACIÓN =====
 function init() {
     console.log(`%c${CONFIG.companyName}`, 'color: #3b82f6; font-size: 20px; font-weight: bold;');
@@ -252,6 +283,7 @@ function init() {
     initQuoteForm();
     initCarousel();
     initHeaderShadow();
+    initProcTabs();
     initNormateca();
 
     console.log('%c✓ Todo inicializado', 'color: #3b82f6; font-size: 12px;');

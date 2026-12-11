@@ -322,71 +322,243 @@
 
     <!-- ========================================
          TRÁMITES CFE / NORMATECA
+         Procedimientos según la Especificación Técnica CFE DCPROTER
          ======================================== -->
     <section id="normateca" class="cfe">
         <div class="container">
             <div class="cfe-head">
                 <div>
-                    <h2>Obras menores ante CFE</h2>
-                    <p>Gestionamos el trámite completo y la supervisión de la obra ante la Comisión Federal de
-                        Electricidad.</p>
+                    <h2>Procedimiento de obra ante CFE</h2>
+                    <p>Construcción de obras por terceros, conforme a la Especificación Técnica CFE DCPROTER.
+                        Te acompañamos en cada actividad, como proyectista y constructor.</p>
                 </div>
                 <button id="abrir-modal-normateca" class="btn btn-outline">Consultar la Normateca</button>
             </div>
 
-            <ol class="phases">
-                <li>
-                    <h4>Solicitud SSEEBRA</h4>
-                    <p>Presupuesto de obra y proyecto en plano simplificado.</p>
-                </li>
-                <li>
-                    <h4>Aprobación</h4>
-                    <p>CFE emite el oficio de aprobación del proyecto.</p>
-                </li>
-                <li>
-                    <h4>Pago de aportaciones</h4>
-                    <p>Inicio de obras y designación del supervisor.</p>
-                </li>
-                <li>
-                    <h4>Supervisión de obra</h4>
-                    <p>Construcción conforme al proyecto aprobado.</p>
-                </li>
-                <li>
-                    <h4>Entrega-recepción</h4>
-                    <p>Acta y oficio para contratación del servicio.</p>
-                </li>
-            </ol>
+            <div class="proc-bar">
+                <div class="proc-tabs" role="tablist" aria-label="Tipo de obra">
+                    <button class="proc-tab" role="tab" id="tab-menor" aria-controls="proc-menor"
+                        aria-selected="true">Obra menor</button>
+                    <button class="proc-tab" role="tab" id="tab-mayor" aria-controls="proc-mayor"
+                        aria-selected="false">Obra mayor</button>
+                </div>
+                <ul class="proc-legend">
+                    <li class="lg-cliente">Solicitante, proyectista o constructor</li>
+                    <li class="lg-cfe">CFE</li>
+                </ul>
+            </div>
 
-            <div class="cfe-details">
-                <details>
-                    <summary>¿Qué se considera obra menor?</summary>
-                    <p>Se considerarán SSEEBRA de obra menor aquellas que involucren la instalación de hasta dos
-                        transformadores de distribución que serán propiedad de CFE Distribución, la construcción de
-                        hasta 1,000 metros en media tensión de las Redes Generales de Distribución (RGD) o una demanda
-                        menor a 1 MW. Así mismo, se considerarán SSEEBRA de incremento de demanda y modificación de
-                        instalaciones de las RGD, solicitudes de obra menor.</p>
-                </details>
-                <details>
-                    <summary>Detalle de cada fase</summary>
-                    <p><strong>Fase 1.</strong> Se entrega oficio de presupuesto de obra derivado de la solicitud de
-                        servicio de energía eléctrica bajo el régimen de aportaciones (formato 1), incluyendo proyecto
-                        en plano simplificado.</p>
-                    <p><strong>Fase 2.</strong> Se emite oficio de aprobación del proyecto presentado ante CFE.</p>
-                    <p><strong>Fase 3.</strong> Pago de aportaciones, inicio de obras y designación del supervisor de
-                        obra.</p>
-                    <p><strong>Fase 4.</strong> Se supervisa la construcción de la obra conforme al proyecto aprobado,
-                        se abre registro de supervisión de obra y se corrigen las anomalías relevantes observadas por el
-                        supervisor de obra de CFE.</p>
-                    <p><strong>Fase 5.</strong> Se formula y formaliza acta de entrega-recepción y emite oficio para
-                        contratación del servicio.</p>
-                </details>
-                <details>
-                    <summary>Tiempos de atención</summary>
-                    <p>Se establecerán, conforme a los lineamientos emitidos por parte de la Dirección General de CFE
-                        Distribución, 5 y 10 días hábiles como plazos máximos de atención de SSEEBRA que requieran la
-                        construcción de obras menores o mayores respectivamente, y 20 días para las que requieran
-                        obtener la opinión técnica del CENACE.</p>
-                </details>
+            <div class="proc" id="proc-menor" role="tabpanel" aria-labelledby="tab-menor">
+                <h3 class="proc-title">Procedimiento para obra menor</h3>
+                <ol class="proc-steps">
+                    <li class="step step-cliente step-cap">
+                        <span class="step-n">0</span>
+                        <div class="step-body">
+                            
+                            <p class="step-text">Inicio de trámite.</p>
+                        </div>
+                    </li>
+                    <li class="step step-cliente">
+                        <span class="step-n">1</span>
+                        <div class="step-body">
+                            <p class="step-who">Solicitante/Constructor</p>
+                            <p class="step-text">Presenta Oficio de Presupuesto de Obra derivado de la Solicitud de Servicio de Energía Eléctrica Bajo el Régimen de Aportaciones (Formato 1), proyecto simplificado y carta poder simple.</p>
+                        </div>
+                    </li>
+                    <li class="step step-cfe">
+                        <span class="step-n">2</span>
+                        <div class="step-body">
+                            <p class="step-who">Departamento de Planeación</p>
+                            <p class="step-text">Emite oficio de aprobación; en su caso, indica las modificaciones a realizar al plano simplificado para su construcción.</p>
+                        </div>
+                    </li>
+                    <li class="step step-cliente">
+                        <span class="step-n">3</span>
+                        <div class="step-body">
+                            <p class="step-who">Solicitante/Constructor</p>
+                            <p class="step-text">Efectúa pago de aportación, mismo que se considera como aviso de inicio de obra.</p>
+                        </div>
+                    </li>
+                    <li class="step step-cfe">
+                        <span class="step-n">4</span>
+                        <div class="step-body">
+                            <p class="step-who">Departamento de Planeación</p>
+                            <p class="step-text">Envía expediente a Distribución/Planeación-Construcción, quien designa e informa el nombre del supervisor de obra.</p>
+                        </div>
+                    </li>
+                    <li class="step step-cfe">
+                        <span class="step-n">5</span>
+                        <div class="step-body">
+                            <p class="step-who">Distribución/Planeación-Construcción</p>
+                            <p class="step-text">Supervisa la construcción de la obra conforme al proyecto aprobado y abre registro de supervisión de obra (Formato 4).</p>
+                        </div>
+                    </li>
+                    <li class="step step-cfe step-decision">
+                        <span class="step-n">6</span>
+                        <div class="step-body">
+                            <p class="step-who">Distribución/Planeación-Construcción</p>
+                            <p class="step-text">¿Detecta anomalías durante la supervisión?</p>
+                            <ul class="step-branches">
+                                <li><strong>Sí:</strong> continúa en la actividad 7.</li>
+                                <li><strong>No:</strong> cierra registro de supervisión de obra y continúa en la actividad 8.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="step step-cliente">
+                        <span class="step-n">7</span>
+                        <div class="step-body">
+                            <p class="step-who">Solicitante/Constructor</p>
+                            <p class="step-text">Corrige anomalías relevantes observadas por el supervisor de obra de CFE y continúa en la actividad 5.</p>
+                        </div>
+                    </li>
+                    <li class="step step-cliente">
+                        <span class="step-n">8</span>
+                        <div class="step-body">
+                            <p class="step-who">Solicitante/Constructor</p>
+                            <p class="step-text">Proporciona documentos (Anexo B) para entrega-recepción de la obra.</p>
+                        </div>
+                    </li>
+                    <li class="step step-cfe">
+                        <span class="step-n">9</span>
+                        <div class="step-body">
+                            <p class="step-who">Distribución/Planeación-Construcción</p>
+                            <p class="step-text">Formula y formaliza con el solicitante el acta de entrega-recepción (Formato 6) y emite oficios para energizar y contratar.</p>
+                        </div>
+                    </li>
+                    <li class="step step-cliente step-cap">
+                        <span class="step-n">10</span>
+                        <div class="step-body">
+                            
+                            <p class="step-text">Fin de trámite.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+
+            <div class="proc" id="proc-mayor" role="tabpanel" aria-labelledby="tab-mayor">
+                <h3 class="proc-title">Procedimiento para obra mayor</h3>
+                <ol class="proc-steps">
+                    <li class="step step-cliente step-cap">
+                        <span class="step-n">0</span>
+                        <div class="step-body">
+                            
+                            <p class="step-text">Inicio de trámite.</p>
+                        </div>
+                    </li>
+                    <li class="step step-cliente">
+                        <span class="step-n">1</span>
+                        <div class="step-body">
+                            <p class="step-who">Solicitante</p>
+                            <p class="step-text">Designa proyectista para gestión del trámite de aprobación del proyecto.</p>
+                        </div>
+                    </li>
+                    <li class="step step-cliente">
+                        <span class="step-n">2</span>
+                        <div class="step-body">
+                            <p class="step-who">Proyectista</p>
+                            <p class="step-text">Entrega Oficio de Presupuesto de Obra derivado de la Solicitud de Servicio de Energía Eléctrica Bajo el Régimen de Aportaciones (Formato 1), proyecto y memoria técnica.</p>
+                        </div>
+                    </li>
+                    <li class="step step-cfe step-decision">
+                        <span class="step-n">3</span>
+                        <div class="step-body">
+                            <p class="step-who">Departamento de Planeación</p>
+                            <p class="step-text">Revisión y aprobación del proyecto. ¿El proyecto cumple con la normatividad vigente (Guía 1 o 2)?</p>
+                            <ul class="step-branches">
+                                <li><strong>Sí:</strong> continúa en la actividad 4.</li>
+                                <li><strong>No:</strong> continúa en la actividad 2.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="step step-cfe">
+                        <span class="step-n">4</span>
+                        <div class="step-body">
+                            <p class="step-who">Departamento de Planeación</p>
+                            <p class="step-text">Emite y entrega oficio de aprobación adjuntando planos y memoria técnica del proyecto aprobado al proyectista.</p>
+                        </div>
+                    </li>
+                    <li class="step step-cfe">
+                        <span class="step-n">5</span>
+                        <div class="step-body">
+                            <p class="step-who">Departamento de Planeación</p>
+                            <p class="step-text">Formaliza convenio con el solicitante.</p>
+                        </div>
+                    </li>
+                    <li class="step step-cliente">
+                        <span class="step-n">6</span>
+                        <div class="step-body">
+                            <p class="step-who">Solicitante</p>
+                            <p class="step-text">Efectúa pago de aportación convenida.</p>
+                        </div>
+                    </li>
+                    <li class="step step-cliente">
+                        <span class="step-n">7</span>
+                        <div class="step-body">
+                            <p class="step-who">Solicitante</p>
+                            <p class="step-text">Designa constructor.</p>
+                        </div>
+                    </li>
+                    <li class="step step-cfe">
+                        <span class="step-n">8</span>
+                        <div class="step-body">
+                            <p class="step-who">Departamento de Planeación</p>
+                            <p class="step-text">Envía expediente a Distribución/Planeación-Construcción, quien designa e informa el nombre del supervisor de obra.</p>
+                        </div>
+                    </li>
+                    <li class="step step-cliente">
+                        <span class="step-n">9</span>
+                        <div class="step-body">
+                            <p class="step-who">Constructor</p>
+                            <p class="step-text">Entrega aviso de inicio de obra (Formato 3).</p>
+                        </div>
+                    </li>
+                    <li class="step step-cfe">
+                        <span class="step-n">10</span>
+                        <div class="step-body">
+                            <p class="step-who">Distribución/Planeación-Construcción</p>
+                            <p class="step-text">Supervisa la construcción de las obras de acuerdo al proyecto aprobado y abre registro de supervisión de obra (Formato 4).</p>
+                        </div>
+                    </li>
+                    <li class="step step-cfe step-decision">
+                        <span class="step-n">11</span>
+                        <div class="step-body">
+                            <p class="step-who">Distribución/Planeación-Construcción</p>
+                            <p class="step-text">¿Detecta anomalías durante la supervisión?</p>
+                            <ul class="step-branches">
+                                <li><strong>Sí:</strong> continúa en la actividad 12.</li>
+                                <li><strong>No:</strong> cierra registro de supervisión de obra y continúa en la actividad 13.</li>
+                            </ul>
+                        </div>
+                    </li>
+                    <li class="step step-cliente">
+                        <span class="step-n">12</span>
+                        <div class="step-body">
+                            <p class="step-who">Constructor</p>
+                            <p class="step-text">Corrige anomalías relevantes observadas por el supervisor de obra de CFE y continúa en la actividad 10.</p>
+                        </div>
+                    </li>
+                    <li class="step step-cliente">
+                        <span class="step-n">13</span>
+                        <div class="step-body">
+                            <p class="step-who">Constructor</p>
+                            <p class="step-text">Proporciona documentación (Anexo B) para su entrega-recepción.</p>
+                        </div>
+                    </li>
+                    <li class="step step-cfe">
+                        <span class="step-n">14</span>
+                        <div class="step-body">
+                            <p class="step-who">Distribución/Planeación-Construcción</p>
+                            <p class="step-text">Formula y formaliza con el solicitante el acta de entrega-recepción (Formato 6) y emite oficios para energizar y contratar.</p>
+                        </div>
+                    </li>
+                    <li class="step step-cliente step-cap">
+                        <span class="step-n">15</span>
+                        <div class="step-body">
+                            
+                            <p class="step-text">Fin de trámite.</p>
+                        </div>
+                    </li>
+                </ol>
             </div>
         </div>
     </section>
