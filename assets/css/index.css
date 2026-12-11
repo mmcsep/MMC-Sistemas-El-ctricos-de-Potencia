@@ -565,8 +565,8 @@ details[open] > summary::after {
     font-size: clamp(2.25rem, 5vw, 4.25rem);
     font-stretch: 72%;
     font-weight: 760;
-    line-height: 1;
-    max-width: 16ch;
+    line-height: 1.02;
+    max-width: none;
 }
 
 .band-text {
@@ -1789,8 +1789,9 @@ body.dialog-open {
 
 
 /* ===== PÁRRAFOS JUSTIFICADOS =====
-   Justificado sin división de palabras en pantallas anchas.
-   En celular y tabletas el texto se alinea a la izquierda para evitar huecos. */
+   Justificado sin división de palabras en pantallas anchas (más de 1180 px).
+   En celular, tabletas y laptops pequeñas el texto se alinea a la izquierda para evitar huecos.
+   Los textos grandes o en columnas angostas siempre van a la izquierda. */
 p,
 .spec p,
 .svc-lead,
@@ -1805,7 +1806,7 @@ p,
     white-space: nowrap;
 }
 
-@media (min-width: 901px) {
+@media (min-width: 1181px) {
     p,
     .spec p,
     .svc-lead,
@@ -1823,7 +1824,12 @@ p,
     .footer-bottom,
     .hero-social span,
     .service > p,
-    .sum-text {
+    .sum-text,
+    .band-quote,
+    .band-text,
+    .hero-text p,
+    .quote-info > p,
+    .footer-brand p {
         text-align: left;
     }
 }
