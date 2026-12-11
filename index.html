@@ -113,39 +113,16 @@
                     </figure>
                     <h3>Diseño de proyectos eléctricos</h3>
                     <p>Diagrama unifilar, cuadro de cargas, planos, memorias de cálculo y lista de materiales.</p>
-                    <details>
-                        <summary>Ver detalle</summary>
-                        <p>Diseño de proyectos de ingeniería eléctrica aérea o subterránea en media y baja tensión.
-                            Incluimos memoria de cálculos, planos eléctricos en 2D y 3D, desglose de materiales y mano
-                            de obra, gestoría y trámites ante la Comisión Federal de Electricidad.</p>
-                        <p>Implementamos un diseño con base en la NOM-001-SEDE-2012, Código de Red y Especificaciones
-                            de Construcción Aéreas y Subterráneas vigentes de CFE, asegurando que cada instalación
-                            cumpla con los parámetros eléctricos permisibles como regulación de voltaje y calidad de
-                            energía requeridos para su operación.</p>
-                        <ul>
-                            <li>Diagrama unifilar y cuadro de cargas</li>
-                            <li>Planos eléctricos en media y baja tensión</li>
-                            <li>Memorias de cálculo en baja y media tensión</li>
-                            <li>Desglose de mano de obra y lista de materiales</li>
-                            <li>Gestoría ante CFE</li>
-                            <li>Dictamen eléctrico UVIE</li>
-                        </ul>
-                    </details>
+                    <button type="button" class="svc-open" data-dialog="svc-diseno" aria-haspopup="dialog">Ver detalle</button>
                 </article>
 
                 <article class="service">
                     <figure class="service-photo">
                         <img src="assets/images/servicio-gestoria-cfe.jpg" width="1200" height="800" alt="Personal de MMC entregando documentación del trámite en ventanilla" loading="lazy">
                     </figure>
-                    <h3>Gestoría y obras menores CFE</h3>
-                    <p>Trámite ante CFE, aprobación del proyecto, supervisión y entrega-recepción de la obra.</p>
-                    <details>
-                        <summary>Ver detalle</summary>
-                        <p>Gestión completa de trámites y supervisión de obras ante la Comisión Federal de
-                            Electricidad, desde la solicitud de servicio bajo el régimen de aportaciones hasta el acta
-                            de entrega-recepción y los oficios para energizar y contratar. Consulta el procedimiento
-                            completo en la sección de trámites CFE.</p>
-                    </details>
+                    <h3>Gestoría y trámites ante CFE</h3>
+                    <p>Trámite completo ante CFE, de la solicitud de servicio a la entrega-recepción de la obra.</p>
+                    <button type="button" class="svc-open" data-dialog="svc-gestoria" aria-haspopup="dialog">Ver detalle</button>
                 </article>
 
                 <article class="service">
@@ -154,15 +131,7 @@
                     </figure>
                     <h3>Instalación en media y baja tensión</h3>
                     <p>Subestaciones, transformadores, seccionadores, medición y tableros.</p>
-                    <details>
-                        <summary>Ver detalle</summary>
-                        <p>Nuestro objetivo es desarrollar e integrar sistemas de suministro y distribución de energía
-                            eléctrica para aplicaciones domésticas, comerciales e industriales, incluyendo edificios en
-                            altura, complejos comerciales, parques industriales y logísticos, así como infraestructura
-                            en espacios públicos.</p>
-                        <p>Seleccionamos equipos y materiales de alta calidad y normados, con instalación segura por
-                            técnicos altamente capacitados.</p>
-                    </details>
+                    <button type="button" class="svc-open" data-dialog="svc-instalacion" aria-haspopup="dialog">Ver detalle</button>
                 </article>
 
                 <article class="service">
@@ -171,19 +140,103 @@
                     </figure>
                     <h3>Puesta en operación</h3>
                     <p>Pruebas, validación y arranque del sistema para que opere de forma segura desde el primer día.</p>
-                    <details>
-                        <summary>Ver detalle</summary>
-                        <p>Antes de energizar realizamos pruebas y validaciones rigurosas a la instalación, como
-                            resistencia de aislamiento (Megger), relación de transformación (TTR) y termografía
-                            infrarroja, para confirmar que cada equipo cumple con su placa de datos y con la normativa
-                            vigente.</p>
-                        <p>Coordinamos la energización y el arranque del sistema con funcionamiento óptimo desde el
-                            inicio, y te entregamos la instalación lista para operar.</p>
-                    </details>
+                    <button type="button" class="svc-open" data-dialog="svc-operacion" aria-haspopup="dialog">Ver detalle</button>
                 </article>
             </div>
         </div>
     </section>
+
+    <!-- Ventanas de detalle de servicios -->
+    <dialog class="svc-dialog" id="svc-diseno" aria-labelledby="svc-diseno-t">
+        <div class="svc-dialog-inner">
+            <button type="button" class="svc-close" data-close aria-label="Cerrar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+            <img src="assets/images/servicio-diseno.jpg" alt="" class="svc-dialog-img">
+            <div class="svc-dialog-body">
+                <h3 id="svc-diseno-t">Diseño de proyectos eléctricos</h3>
+                <p class="svc-lead">Desarrollamos el proyecto eléctrico completo, en media y baja tensión, aéreo o subterráneo, conforme a la NOM-001-SEDE-2012, el Código de Red y las especificaciones vigentes de CFE.</p>
+                <h4>El proyecto incluye</h4>
+                <ul class="svc-list">
+                        <li>Diagrama unifilar y cuadro de cargas</li>
+                        <li>Planos eléctricos en 2D y 3D</li>
+                        <li>Memorias de cálculo en media y baja tensión</li>
+                        <li>Desglose de materiales y mano de obra</li>
+                        <li>Dictamen eléctrico UVIE</li>
+                </ul>
+                <div class="svc-actions">
+                    <a href="#cotizacion" class="btn btn-primary" data-close>Solicitar cotización</a>
+                </div>
+            </div>
+        </div>
+    </dialog>
+    <dialog class="svc-dialog" id="svc-gestoria" aria-labelledby="svc-gestoria-t">
+        <div class="svc-dialog-inner">
+            <button type="button" class="svc-close" data-close aria-label="Cerrar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+            <img src="assets/images/servicio-gestoria-cfe.jpg" alt="" class="svc-dialog-img">
+            <div class="svc-dialog-body">
+                <h3 id="svc-gestoria-t">Gestoría y trámites ante CFE</h3>
+                <p class="svc-lead">Nos encargamos del trámite completo ante CFE, para obra menor y obra mayor, y damos seguimiento a cada etapa hasta que tu servicio queda listo para contratar.</p>
+                <h4>Qué gestionamos</h4>
+                <ul class="svc-list">
+                        <li>Solicitud de servicio bajo el régimen de aportaciones</li>
+                        <li>Presentación y aprobación del proyecto</li>
+                        <li>Seguimiento a la supervisión de la obra</li>
+                        <li>Entrega-recepción y oficios para energizar y contratar</li>
+                </ul>
+                <div class="svc-actions">
+                    <a href="#cotizacion" class="btn btn-primary" data-close>Solicitar cotización</a>
+                    <a href="#normateca" class="svc-link" data-close>Ver el procedimiento completo ante CFE</a>
+                </div>
+            </div>
+        </div>
+    </dialog>
+    <dialog class="svc-dialog" id="svc-instalacion" aria-labelledby="svc-instalacion-t">
+        <div class="svc-dialog-inner">
+            <button type="button" class="svc-close" data-close aria-label="Cerrar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+            <img src="assets/images/servicio-instalacion.jpg" alt="" class="svc-dialog-img">
+            <div class="svc-dialog-body">
+                <h3 id="svc-instalacion-t">Instalación en media y baja tensión</h3>
+                <p class="svc-lead">Construimos e instalamos sistemas de suministro y distribución para vivienda, comercio, industria e infraestructura pública, con materiales normados y personal capacitado.</p>
+                <h4>Instalamos</h4>
+                <ul class="svc-list">
+                        <li>Redes aéreas y subterráneas</li>
+                        <li>Transformadores y subestaciones</li>
+                        <li>Seccionadores y equipos de medición</li>
+                        <li>Tableros y alimentadores en baja tensión</li>
+                </ul>
+                <div class="svc-actions">
+                    <a href="#cotizacion" class="btn btn-primary" data-close>Solicitar cotización</a>
+                </div>
+            </div>
+        </div>
+    </dialog>
+    <dialog class="svc-dialog" id="svc-operacion" aria-labelledby="svc-operacion-t">
+        <div class="svc-dialog-inner">
+            <button type="button" class="svc-close" data-close aria-label="Cerrar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+            <img src="assets/images/servicio-puesta-operacion.jpg" alt="" class="svc-dialog-img">
+            <div class="svc-dialog-body">
+                <h3 id="svc-operacion-t">Puesta en operación</h3>
+                <p class="svc-lead">Probamos y validamos la instalación antes de energizar, para que opere de forma segura y conforme a la normativa desde el primer día.</p>
+                <h4>Pruebas y entrega</h4>
+                <ul class="svc-list">
+                        <li>Resistencia de aislamiento (Megger)</li>
+                        <li>Relación de transformación (TTR)</li>
+                        <li>Termografía infrarroja</li>
+                        <li>Energización, arranque y entrega lista para operar</li>
+                </ul>
+                <div class="svc-actions">
+                    <a href="#cotizacion" class="btn btn-primary" data-close>Solicitar cotización</a>
+                </div>
+            </div>
+        </div>
+    </dialog>
 
     <!-- ========================================
          FRANJA DE IMPACTO
@@ -652,7 +705,7 @@
                             <option value="instalacion">Instalación Eléctrica</option>
                             <option value="mantenimiento">Mantenimiento Preventivo/Correctivo/Predictivo</option>
                             <option value="proyecto">Diseño de Proyecto</option>
-                            <option value="cfe">Gestión CFE - Obras Menores</option>
+                            <option value="cfe">Gestoría y trámites ante CFE</option>
                             <option value="pruebas">Pruebas Eléctricas</option>
                             <option value="termografia">Termografía Infrarroja</option>
                             <option value="otro">Otro</option>

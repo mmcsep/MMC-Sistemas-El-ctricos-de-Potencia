@@ -74,7 +74,7 @@ function initQuoteForm() {
             'instalacion': 'Instalación Eléctrica',
             'mantenimiento': 'Mantenimiento Preventivo/Correctivo/Predictivo',
             'proyecto': 'Diseño de Proyecto',
-            'cfe': 'Gestión CFE - Obras Menores',
+            'cfe': 'Gestoría y trámites ante CFE',
             'pruebas': 'Pruebas Eléctricas',
             'termografia': 'Termografía Infrarroja',
             'otro': 'Otro'
@@ -321,6 +321,34 @@ function initProcTabs() {
     updateLinks();
 }
 
+// ===== 7. VENTANAS DE DETALLE DE SERVICIOS =====
+function initServiceDialogs() {
+    document.querySelectorAll('.svc-open[data-dialog]').forEach(btn => {
+        const dlg = document.getElementById(btn.dataset.dialog);
+        if (!dlg || typeof dlg.showModal !== 'function') return;
+
+        btn.addEventListener('click', () => {
+            dlg.showModal();
+            document.body.classList.add('dialog-open');
+        });
+
+        dlg.addEventListener('close', () => {
+            document.body.classList.remove('dialog-open');
+            btn.focus({ preventScroll: true });
+        });
+
+        // Cerrar al hacer clic fuera del contenido
+        dlg.addEventListener('click', (e) => {
+            if (e.target === dlg) dlg.close();
+        });
+
+        // Botón cerrar y enlaces internos (cotización, procedimiento)
+        dlg.querySelectorAll('[data-close]').forEach(el => {
+            el.addEventListener('click', () => dlg.close());
+        });
+    });
+}
+
 // ===== INICIALIZACIÓN =====
 function init() {
     console.log(`%c${CONFIG.companyName}`, 'color: #3b82f6; font-size: 20px; font-weight: bold;');
@@ -332,6 +360,7 @@ function init() {
     initCarousel();
     initHeaderShadow();
     initProcTabs();
+    initServiceDialogs();
     initNormateca();
 
     console.log('%c✓ Todo inicializado', 'color: #3b82f6; font-size: 12px;');
