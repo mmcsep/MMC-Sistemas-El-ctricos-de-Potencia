@@ -270,6 +270,16 @@ function initProcTabs() {
         });
     });
 
+    // Botones "Ver procedimiento" del resumen
+    document.querySelectorAll('.sum-link[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const tab = document.getElementById(btn.dataset.tab);
+            if (!tab) return;
+            select(tab, false);
+            document.querySelector('.proc-bar')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+    });
+
     select(tabs[0], false);
 }
 

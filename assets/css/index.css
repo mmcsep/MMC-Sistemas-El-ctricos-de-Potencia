@@ -692,8 +692,90 @@ details[open] > summary::after {
     max-width: 48ch;
 }
 
+/* Resumen: clasificación y plazos */
+.cfe-summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 72px;
+}
+
+.sum-card {
+    display: flex;
+    flex-direction: column;
+    padding: 28px 28px 24px;
+    background: var(--piedra);
+    border-top: 4px solid var(--verde);
+    border-radius: var(--r);
+}
+
+.sum-cenace {
+    border-top-color: var(--hoja);
+}
+
+.sum-card h3 {
+    font-size: 1.125rem;
+    color: var(--verde);
+}
+
+.sum-time {
+    margin-top: 18px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.sum-time strong {
+    font-size: 3.5rem;
+    font-stretch: 72%;
+    font-weight: 780;
+    color: var(--tinta);
+    margin-right: 6px;
+}
+
+.sum-label {
+    margin-top: 6px;
+    font-size: 0.875rem;
+    color: var(--gris);
+}
+
+.sum-text {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--linea);
+    color: var(--tinta);
+}
+
+.sum-link {
+    align-self: flex-start;
+    margin-top: auto;
+    padding: 18px 0 0;
+    font-family: var(--font);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--verde);
+    background: none;
+    border: 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 1px;
+}
+
+.sum-link:hover {
+    text-decoration-thickness: 2px;
+}
+
+@media (max-width: 900px) {
+    .cfe-summary {
+        grid-template-columns: 1fr;
+        margin-bottom: 56px;
+    }
+}
+
 /* Procedimientos CFE (obra menor / obra mayor) */
 .proc-bar {
+    scroll-margin-top: 130px;
     display: flex;
     align-items: center;
     justify-content: space-between;
