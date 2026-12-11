@@ -444,7 +444,7 @@ section {
 }
 
 .service-photo {
-    aspect-ratio: 4 / 5;
+    aspect-ratio: 3 / 2;
     margin-bottom: 20px;
     overflow: hidden;
     border-radius: var(--r);
@@ -1269,7 +1269,7 @@ details[open] > summary::after {
     }
 
     .service-photo {
-        aspect-ratio: 4 / 3;
+        aspect-ratio: 3 / 2;
     }
 
 }
