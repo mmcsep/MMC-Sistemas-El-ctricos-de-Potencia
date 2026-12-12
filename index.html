@@ -9,11 +9,39 @@
     <meta name="keywords"
         content="ingeniería eléctrica, instalaciones eléctricas, mantenimiento eléctrico, CFE, proyectos eléctricos">
 
+    <meta name="theme-color" content="#0b2a18">
+    <link rel="canonical" href="https://www.mccsep.com.mx/">
+
+    <!-- Vista previa al compartir (WhatsApp, Facebook, LinkedIn) -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_MX">
+    <meta property="og:site_name" content="MMC Sistemas Eléctricos de Potencia">
+    <meta property="og:title" content="MMC Sistemas Eléctricos de Potencia | Ingeniería eléctrica en media y baja tensión">
+    <meta property="og:description" content="Diseño, instalación y puesta en operación de sistemas eléctricos en media y baja tensión, con gestoría y trámites ante CFE.">
+    <meta property="og:url" content="https://www.mccsep.com.mx/">
+    <meta property="og:image" content="https://www.mccsep.com.mx/assets/images/og-mmc.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Tema: aplica el claro/oscuro antes de pintar para evitar parpadeo -->
+    <script>
+        (function () {
+            var d = document.documentElement, t = null;
+            try { t = localStorage.getItem('mmc-tema'); } catch (e) { }
+            if (t === 'light' || t === 'dark') d.setAttribute('data-theme', t);
+            var dark = t ? t === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+            d.setAttribute('data-theme-active', dark ? 'dark' : 'light');
+            d.classList.add('js');
+        })();
+    </script>
+
     <link rel="preload" href="/assets/fonts/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" as="image" href="/assets/images/proyecto-9-640.webp" imagesrcset="/assets/images/proyecto-9-640.webp 640w, /assets/images/proyecto-9-1200.webp 960w" imagesizes="(max-width: 900px) 100vw, 54vw">
     <link rel="stylesheet" href="assets/css/index.css">
     <link rel="shortcut icon" href="/assets/images/ico-web.ico" type="image/x-icon">
-    <link rel="icon" type="image/png" href="/assets/images/logo-mmc-icono.png">
-    <link rel="apple-touch-icon" href="/assets/images/logo-mmc-icono.png">
+    <link rel="icon" type="image/png" href="/assets/images/logo-mmc-icono-180.png">
+    <link rel="apple-touch-icon" href="/assets/images/logo-mmc-icono-180.png">
     <title>MMC Sistemas Eléctricos de Potencia | Ingeniería eléctrica en media y baja tensión</title>
 </head>
 
@@ -27,7 +55,7 @@
         <nav role="navigation" aria-label="Navegación principal">
             <div class="container nav-content">
                 <a href="#inicio" class="logo" aria-label="MMC Sistemas Eléctricos de Potencia, inicio">
-                    <img src="/assets/images/logo-mmc-marca.png" alt="" class="logo-img">
+                    <img src="/assets/images/logo-mmc-marca.webp" width="299" height="180" alt="" class="logo-img">
                     <span class="logo-text">
                         <strong>Sistemas Eléctricos de Potencia</strong>
                         <small>S.A. de C.V.</small>
@@ -40,7 +68,7 @@
                     <li><a href="#normateca" class="nav-link">Trámites CFE</a></li>
                     <li><a href="#contacto" class="nav-link">Contacto</a></li>
                     <li class="nav-phone"><a href="tel:+525569067198">55 6906 7198</a></li>
-                    <li class="nav-cta-item"><a href="#cotizacion" class="btn btn-primary">Solicitar cotización</a>
+                    <li class="nav-cta-item"><a href="#cotizacion" class="btn btn-primary btn-sm">Solicitar cotización</a>
                     </li>
                     <li class="nav-social">
                 <ul class="social social-menu">
@@ -50,13 +78,18 @@
                 </ul>
                     </li>
                 </ul>
-
-                <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación"
-                    aria-expanded="false">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
+                <div class="header-tools">
+                    <button type="button" class="theme-toggle" id="themeToggle" aria-label="Cambiar a tema oscuro">
+                        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+                        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+                    </button>
+                    <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú de navegación" aria-expanded="false"
+                        aria-controls="navLinks">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
             </div>
         </nav>
     </header>
@@ -64,9 +97,9 @@
     <!-- ========================================
          HERO
          ======================================== -->
-    <section id="inicio" class="hero">
+    <section id="inicio" class="hero tone-dark">
         <div class="hero-photo">
-            <img src="assets/images/proyecto-9.jpg"
+            <img src="assets/images/proyecto-9-640.webp" srcset="assets/images/proyecto-9-640.webp 640w, assets/images/proyecto-9-1200.webp 960w" sizes="(max-width: 900px) 100vw, 54vw" width="960" height="1280" fetchpriority="high"
                 alt="Técnico de MMC en canastilla realizando una maniobra de libranza en línea de media tensión">
         </div>
         <div class="container hero-inner">
@@ -75,8 +108,8 @@
                 <p>Diseñamos, instalamos y damos mantenimiento a sistemas eléctricos para vivienda, comercio e
                     industria, con gestoría completa ante CFE.</p>
                 <div class="hero-buttons">
-                    <a href="#cotizacion" class="btn btn-light">Solicitar cotización</a>
-                    <a href="#proyectos" class="btn btn-ghost">Ver proyectos</a>
+                    <a href="#cotizacion" class="btn btn-primary">Solicitar cotización</a>
+                    <a href="#proyectos" class="btn btn-secondary">Ver proyectos</a>
                 </div>
                 <div class="hero-social">
                     <span>Síguenos</span>
@@ -109,55 +142,55 @@
             <div class="service-grid">
                 <article class="service">
                     <figure class="service-photo">
-                        <img src="assets/images/servicio-diseno.jpg" width="630" height="420" alt="Ingeniero de MMC diseñando un diagrama unifilar en computadora" loading="lazy">
+                        <img src="assets/images/servicio-diseno.webp" width="630" height="420" alt="Ingeniero de MMC diseñando un diagrama unifilar en computadora" loading="lazy">
                     </figure>
                     <h3>Diseño de proyectos eléctricos</h3>
                     <p>Diagrama unifilar, cuadro de cargas, planos, memorias de cálculo y lista de materiales.</p>
-                    <button type="button" class="svc-open" data-dialog="svc-diseno" aria-haspopup="dialog">Ver detalle</button>
+                    <button type="button" class="svc-open link-action has-arrow" data-dialog="svc-diseno" aria-haspopup="dialog">Ver detalle</button>
                 </article>
 
                 <article class="service">
                     <figure class="service-photo">
-                        <img src="assets/images/servicio-gestoria-cfe.jpg" width="1200" height="800" alt="Personal de MMC entregando documentación del trámite en ventanilla" loading="lazy">
+                        <img src="assets/images/servicio-gestoria-cfe-640.webp" srcset="assets/images/servicio-gestoria-cfe-640.webp 640w, assets/images/servicio-gestoria-cfe-1200.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 300px" width="1200" height="800" alt="Personal de MMC entregando documentación del trámite en ventanilla" loading="lazy">
                     </figure>
                     <h3>Gestoría y trámites ante CFE</h3>
                     <p>Trámite completo ante CFE, de la solicitud de servicio a la entrega‑recepción de la obra.</p>
-                    <button type="button" class="svc-open" data-dialog="svc-gestoria" aria-haspopup="dialog">Ver detalle</button>
+                    <button type="button" class="svc-open link-action has-arrow" data-dialog="svc-gestoria" aria-haspopup="dialog">Ver detalle</button>
                 </article>
 
                 <article class="service">
                     <figure class="service-photo">
-                        <img src="assets/images/servicio-instalacion.jpg" width="1200" height="800" alt="Técnicos de MMC instalando un transformador tipo pedestal" loading="lazy">
+                        <img src="assets/images/servicio-instalacion-640.webp" srcset="assets/images/servicio-instalacion-640.webp 640w, assets/images/servicio-instalacion-1200.webp 1200w" sizes="(max-width: 640px) 100vw, (max-width: 1180px) 50vw, 300px" width="1200" height="799" alt="Técnicos de MMC instalando un transformador tipo pedestal" loading="lazy">
                     </figure>
                     <h3>Instalación en media y baja tensión</h3>
                     <p>Subestaciones, transformadores, seccionadores, medición y tableros.</p>
-                    <button type="button" class="svc-open" data-dialog="svc-instalacion" aria-haspopup="dialog">Ver detalle</button>
+                    <button type="button" class="svc-open link-action has-arrow" data-dialog="svc-instalacion" aria-haspopup="dialog">Ver detalle</button>
                 </article>
 
                 <article class="service">
                     <figure class="service-photo">
-                        <img src="assets/images/servicio-puesta-operacion.jpg" width="639" height="426" alt="Técnico de MMC realizando pruebas a tableros con equipo de medición" loading="lazy">
+                        <img src="assets/images/servicio-puesta-operacion.webp" width="639" height="426" alt="Técnico de MMC realizando pruebas a tableros con equipo de medición" loading="lazy">
                     </figure>
                     <h3>Puesta en operación</h3>
                     <p>Pruebas, validación y arranque del sistema para que opere de forma segura desde el primer día.</p>
-                    <button type="button" class="svc-open" data-dialog="svc-operacion" aria-haspopup="dialog">Ver detalle</button>
+                    <button type="button" class="svc-open link-action has-arrow" data-dialog="svc-operacion" aria-haspopup="dialog">Ver detalle</button>
                 </article>
             </div>
         </div>
     </section>
 
     <!-- Ventanas de detalle de servicios -->
-    <dialog class="svc-dialog" id="svc-diseno" aria-labelledby="svc-diseno-t">
+    <dialog class="dialog svc-dialog" id="svc-diseno" aria-labelledby="svc-diseno-t">
         <div class="svc-dialog-inner">
-            <button type="button" class="svc-close" data-close aria-label="Cerrar">
+            <button type="button" class="dialog-close" data-close aria-label="Cerrar">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
             </button>
-            <img src="assets/images/servicio-diseno.jpg" alt="" class="svc-dialog-img">
+            <img src="assets/images/servicio-diseno.webp" width="630" height="420" alt="" class="svc-dialog-img" loading="lazy">
             <div class="svc-dialog-body">
                 <h3 id="svc-diseno-t">Diseño de proyectos eléctricos</h3>
                 <p class="svc-lead">Desarrollamos el proyecto eléctrico completo, en media y baja tensión, aéreo o subterráneo, conforme a la <span class="code">NOM-001-SEDE-2012</span>, el Código de Red y las especificaciones vigentes de CFE.</p>
                 <h4>El proyecto incluye</h4>
-                <ul class="svc-list">
+                <ul class="check-list">
                         <li>Diagrama unifilar y cuadro de cargas</li>
                         <li>Planos eléctricos en 2D y 3D</li>
                         <li>Memorias de cálculo en media y baja tensión</li>
@@ -170,17 +203,17 @@
             </div>
         </div>
     </dialog>
-    <dialog class="svc-dialog" id="svc-gestoria" aria-labelledby="svc-gestoria-t">
+    <dialog class="dialog svc-dialog" id="svc-gestoria" aria-labelledby="svc-gestoria-t">
         <div class="svc-dialog-inner">
-            <button type="button" class="svc-close" data-close aria-label="Cerrar">
+            <button type="button" class="dialog-close" data-close aria-label="Cerrar">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
             </button>
-            <img src="assets/images/servicio-gestoria-cfe.jpg" alt="" class="svc-dialog-img">
+            <img src="assets/images/servicio-gestoria-cfe-1200.webp" width="1200" height="800" alt="" class="svc-dialog-img" loading="lazy">
             <div class="svc-dialog-body">
                 <h3 id="svc-gestoria-t">Gestoría y trámites ante CFE</h3>
                 <p class="svc-lead">Nos encargamos del trámite completo ante CFE, para obra menor y obra mayor, y damos seguimiento a cada etapa hasta que tu servicio queda listo para contratar.</p>
                 <h4>Qué gestionamos</h4>
-                <ul class="svc-list">
+                <ul class="check-list">
                         <li>Solicitud de servicio bajo el régimen de aportaciones</li>
                         <li>Presentación y aprobación del proyecto</li>
                         <li>Seguimiento a la supervisión de la obra</li>
@@ -188,22 +221,22 @@
                 </ul>
                 <div class="svc-actions">
                     <a href="#cotizacion" class="btn btn-primary" data-close>Solicitar cotización</a>
-                    <a href="#normateca" class="svc-link" data-close>Ver el procedimiento completo ante CFE</a>
+                    <a href="#normateca" class="link-action" data-close>Ver el procedimiento completo ante CFE</a>
                 </div>
             </div>
         </div>
     </dialog>
-    <dialog class="svc-dialog" id="svc-instalacion" aria-labelledby="svc-instalacion-t">
+    <dialog class="dialog svc-dialog" id="svc-instalacion" aria-labelledby="svc-instalacion-t">
         <div class="svc-dialog-inner">
-            <button type="button" class="svc-close" data-close aria-label="Cerrar">
+            <button type="button" class="dialog-close" data-close aria-label="Cerrar">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
             </button>
-            <img src="assets/images/servicio-instalacion.jpg" alt="" class="svc-dialog-img">
+            <img src="assets/images/servicio-instalacion-1200.webp" width="1200" height="799" alt="" class="svc-dialog-img" loading="lazy">
             <div class="svc-dialog-body">
                 <h3 id="svc-instalacion-t">Instalación en media y baja tensión</h3>
                 <p class="svc-lead">Construimos e instalamos sistemas de suministro y distribución para vivienda, comercio, industria e infraestructura pública, con materiales normados y personal capacitado.</p>
                 <h4>Instalamos</h4>
-                <ul class="svc-list">
+                <ul class="check-list">
                         <li>Redes aéreas y subterráneas</li>
                         <li>Transformadores y subestaciones</li>
                         <li>Seccionadores y equipos de medición</li>
@@ -215,17 +248,17 @@
             </div>
         </div>
     </dialog>
-    <dialog class="svc-dialog" id="svc-operacion" aria-labelledby="svc-operacion-t">
+    <dialog class="dialog svc-dialog" id="svc-operacion" aria-labelledby="svc-operacion-t">
         <div class="svc-dialog-inner">
-            <button type="button" class="svc-close" data-close aria-label="Cerrar">
+            <button type="button" class="dialog-close" data-close aria-label="Cerrar">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
             </button>
-            <img src="assets/images/servicio-puesta-operacion.jpg" alt="" class="svc-dialog-img">
+            <img src="assets/images/servicio-puesta-operacion.webp" width="639" height="426" alt="" class="svc-dialog-img" loading="lazy">
             <div class="svc-dialog-body">
                 <h3 id="svc-operacion-t">Puesta en operación</h3>
                 <p class="svc-lead">Probamos y validamos la instalación antes de energizar, para que opere de forma segura y conforme a la normativa desde el primer día.</p>
                 <h4>Pruebas y entrega</h4>
-                <ul class="svc-list">
+                <ul class="check-list">
                         <li>Resistencia de aislamiento (Megger)</li>
                         <li>Relación de transformación (TTR)</li>
                         <li>Termografía infrarroja</li>
@@ -241,8 +274,8 @@
     <!-- ========================================
          FRANJA DE IMPACTO
          ======================================== -->
-    <section class="band" aria-label="Nuestro compromiso">
-        <img src="assets/images/proyecto-5.jpg" alt="" class="band-img" loading="lazy">
+    <section class="band tone-dark" aria-label="Nuestro compromiso">
+        <img src="assets/images/proyecto-5-640.webp" srcset="assets/images/proyecto-5-640.webp 640w, assets/images/proyecto-5-1200.webp 720w" sizes="100vw" width="720" height="1280" alt="" class="band-img" loading="lazy">
         <div class="container band-inner">
             <p class="band-quote">Energía que impulsa.<br>Ingeniería que transforma.<br>Soluciones que trascienden.</p>
             <p class="band-text">Sistemas eléctricos confiables y personalizados que impulsan la productividad de tu
@@ -321,7 +354,7 @@
     <!-- ========================================
          PROYECTOS (mosaico)
          ======================================== -->
-    <section id="proyectos" class="projects">
+    <section id="proyectos" class="projects tone-dark">
         <div class="container">
             <div class="section-head">
                 <h2>Proyectos realizados</h2>
@@ -330,47 +363,47 @@
 
             <div class="mosaic">
                 <figure class="m-tall">
-                    <img src="assets/images/proyecto-5.jpg" alt="" loading="lazy">
+                    <img src="assets/images/proyecto-5-640.webp" srcset="assets/images/proyecto-5-640.webp 640w, assets/images/proyecto-5-1200.webp 720w" sizes="(max-width: 900px) 50vw, 25vw" width="720" height="1280" alt="" loading="lazy">
                     <figcaption>Transición aéreo-subterránea en media tensión 23 kV</figcaption>
                 </figure>
                 <figure class="m-wide">
-                    <img src="assets/images/proyecto-7.jpg" alt="" loading="lazy">
+                    <img src="assets/images/proyecto-7-640.webp" srcset="assets/images/proyecto-7-640.webp 640w, assets/images/proyecto-7-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" width="1200" height="900" alt="" loading="lazy">
                     <figcaption>Transformador trifásico tipo pedestal</figcaption>
                 </figure>
                 <figure>
-                    <img src="assets/images/proyecto-1.jpg" alt="" loading="lazy">
+                    <img src="assets/images/proyecto-1-640.webp" srcset="assets/images/proyecto-1-640.webp 640w, assets/images/proyecto-1-1200.webp 960w" sizes="(max-width: 900px) 50vw, 25vw" width="960" height="1280" alt="" loading="lazy">
                     <figcaption>Cable subterráneo AL-XLP-1/0</figcaption>
                 </figure>
                 <figure>
-                    <img src="assets/images/proyecto-10.jpg" alt="" loading="lazy">
+                    <img src="assets/images/proyecto-10-640.webp" srcset="assets/images/proyecto-10-640.webp 640w, assets/images/proyecto-10-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" width="1200" height="900" alt="" loading="lazy">
                     <figcaption>Transformador tipo seco 440 V</figcaption>
                 </figure>
                 <figure class="m-wide">
-                    <img src="assets/images/proyecto-2.jpg" alt="" loading="lazy">
+                    <img src="assets/images/proyecto-2-640.webp" srcset="assets/images/proyecto-2-640.webp 640w, assets/images/proyecto-2-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" width="1200" height="675" alt="" loading="lazy">
                     <figcaption>Concentración de medidores en baja tensión</figcaption>
                 </figure>
                 <figure class="m-tall">
-                    <img src="assets/images/proyecto-8.jpg" alt="" loading="lazy">
+                    <img src="assets/images/proyecto-8-640.webp" srcset="assets/images/proyecto-8-640.webp 640w, assets/images/proyecto-8-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" width="1200" height="1600" alt="" loading="lazy">
                     <figcaption>Maniobra para instalar transformador trifásico tipo poste</figcaption>
                 </figure>
                 <figure>
-                    <img src="assets/images/proyecto-3.jpg" alt="" loading="lazy">
+                    <img src="assets/images/proyecto-3-640.webp" srcset="assets/images/proyecto-3-640.webp 640w, assets/images/proyecto-3-1200.webp 960w" sizes="(max-width: 900px) 50vw, 25vw" width="960" height="1280" alt="" loading="lazy">
                     <figcaption>Equipo seccionador en media tensión</figcaption>
                 </figure>
                 <figure>
-                    <img src="assets/images/proyecto-4.jpg" alt="" loading="lazy">
+                    <img src="assets/images/proyecto-4-640.webp" srcset="assets/images/proyecto-4-640.webp 640w, assets/images/proyecto-4-1200.webp 814w" sizes="(max-width: 900px) 50vw, 25vw" width="814" height="609" alt="" loading="lazy">
                     <figcaption>Termografía infrarroja</figcaption>
                 </figure>
                 <figure class="m-wide">
-                    <img src="assets/images/proyecto-11.jpg" alt="" loading="lazy">
+                    <img src="assets/images/proyecto-11-640.webp" srcset="assets/images/proyecto-11-640.webp 640w, assets/images/proyecto-11-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" width="1200" height="900" alt="" loading="lazy">
                     <figcaption>Soportes y charola portacables para baja y media tensión</figcaption>
                 </figure>
                 <figure>
-                    <img src="assets/images/proyecto-6.jpg" alt="" loading="lazy">
+                    <img src="assets/images/proyecto-6-640.webp" srcset="assets/images/proyecto-6-640.webp 640w, assets/images/proyecto-6-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" width="1200" height="675" alt="" loading="lazy">
                     <figcaption>Equipo compacto de medición en media tensión</figcaption>
                 </figure>
                 <figure>
-                    <img src="assets/images/proyecto-9.jpg" alt="" loading="lazy">
+                    <img src="assets/images/proyecto-9-640.webp" srcset="assets/images/proyecto-9-640.webp 640w, assets/images/proyecto-9-1200.webp 960w" sizes="(max-width: 900px) 50vw, 25vw" width="960" height="1280" alt="" loading="lazy">
                     <figcaption>Libranza de transición aéreo-subterránea</figcaption>
                 </figure>
             </div>
@@ -389,7 +422,7 @@
                     <p>Construcción de obras por terceros, conforme a la Especificación Técnica CFE <span class="code">DCPROTER</span>.
                         Te acompañamos en cada actividad, como proyectista y constructor.</p>
                 </div>
-                <button id="abrir-modal-normateca" class="btn btn-outline">Consultar la Normateca</button>
+                <button id="abrir-modal-normateca" class="btn btn-secondary">Consultar la Normateca</button>
             </div>
 
             <div class="cfe-summary" aria-label="Clasificación de la solicitud y plazo máximo de atención">
@@ -400,7 +433,7 @@
                     <p class="sum-text">Instalación de hasta <strong>2 transformadores</strong> de distribución (propiedad
                         de CFE), construcción de hasta <strong>1,000 metros</strong> de línea en media tensión (RGD) o
                         demanda <strong>menor a 1 MW</strong>.</p>
-                    <button class="sum-link" data-tab="tab-menor" aria-controls="proc-area" aria-expanded="false">Ver procedimiento</button>
+                    <button class="sum-link link-action" data-tab="tab-menor" aria-controls="proc-area" aria-expanded="false">Ver procedimiento</button>
                 </article>
                 <article class="sum-card">
                     <h3>Obra mayor</h3>
@@ -409,7 +442,7 @@
                     <p class="sum-text">Instalación de <strong>3 o más transformadores</strong>, construcción mayor a
                         <strong>1,000 metros</strong> de línea en media tensión o demanda <strong>igual o mayor a 1
                             MW</strong>.</p>
-                    <button class="sum-link" data-tab="tab-mayor" aria-controls="proc-area" aria-expanded="false">Ver procedimiento</button>
+                    <button class="sum-link link-action" data-tab="tab-mayor" aria-controls="proc-area" aria-expanded="false">Ver procedimiento</button>
                 </article>
                 <article class="sum-card sum-cenace">
                     <h3>Con intervención del CENACE</h3>
@@ -428,7 +461,7 @@
                     <button class="proc-tab" role="tab" id="tab-mayor" aria-controls="proc-mayor"
                         aria-selected="false">Obra mayor</button>
                 </div>
-                <button class="proc-close" id="proc-close" type="button">Ocultar procedimiento</button>
+                <button class="proc-close link-action is-muted" id="proc-close" type="button">Ocultar procedimiento</button>
                 <ul class="proc-legend">
                     <li class="lg-cliente">Solicitante, proyectista o constructor</li>
                     <li class="lg-cfe">CFE</li>
@@ -654,8 +687,8 @@
     <!-- ========================================
          COTIZACIÓN + CONTACTO
          ======================================== -->
-    <section id="cotizacion" class="quote">
-        <img src="assets/images/proyecto-7.jpg" alt="" class="quote-bg" loading="lazy">
+    <section id="cotizacion" class="quote tone-dark">
+        <img src="assets/images/proyecto-7-640.webp" srcset="assets/images/proyecto-7-640.webp 640w, assets/images/proyecto-7-1200.webp 1200w" sizes="100vw" width="1200" height="900" alt="" class="quote-bg" loading="lazy">
         <div class="container quote-grid">
             <div class="quote-info" id="contacto">
                 <h2>Cuéntanos de tu proyecto</h2>
@@ -677,30 +710,31 @@
             </div>
 
             <div class="quote-form-container">
-                <form class="quote-form" id="quoteForm">
+                <form class="quote-form" id="quoteForm" novalidate>
+                    <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
                     <div class="form-row">
-                        <div class="form-group">
+                        <div class="field">
                             <label for="nombre">Nombre completo</label>
-                            <input type="text" id="nombre" name="nombre" required autocomplete="name">
+                            <input type="text" class="input" id="nombre" name="nombre" required autocomplete="name">
                         </div>
-                        <div class="form-group">
+                        <div class="field">
                             <label for="empresa">Empresa <span class="optional">(opcional)</span></label>
-                            <input type="text" id="empresa" name="empresa" autocomplete="organization">
+                            <input type="text" class="input" id="empresa" name="empresa" autocomplete="organization">
                         </div>
                     </div>
                     <div class="form-row">
-                        <div class="form-group">
+                        <div class="field">
                             <label for="email">Correo electrónico</label>
-                            <input type="email" id="email" name="email" required autocomplete="email">
+                            <input type="email" class="input" id="email" name="email" required autocomplete="email">
                         </div>
-                        <div class="form-group">
+                        <div class="field">
                             <label for="telefono">Teléfono</label>
-                            <input type="tel" id="telefono" name="telefono" required autocomplete="tel">
+                            <input type="tel" class="input" id="telefono" name="telefono" required autocomplete="tel">
                         </div>
                     </div>
-                    <div class="form-group">
+                    <div class="field">
                         <label for="servicio">Tipo de servicio</label>
-                        <select id="servicio" name="servicio" required>
+                        <select class="input" id="servicio" name="servicio" required>
                             <option value="">Selecciona un servicio</option>
                             <option value="instalacion">Instalación Eléctrica</option>
                             <option value="mantenimiento">Mantenimiento Preventivo/Correctivo/Predictivo</option>
@@ -711,9 +745,9 @@
                             <option value="otro">Otro</option>
                         </select>
                     </div>
-                    <div class="form-group">
+                    <div class="field">
                         <label for="mensaje">Descripción del proyecto</label>
-                        <textarea id="mensaje" name="mensaje" rows="4" required
+                        <textarea class="input" id="mensaje" name="mensaje" rows="4" required
                             placeholder="Tipo de inmueble, carga aproximada, ubicación…"></textarea>
                     </div>
                     <button type="submit" class="btn btn-primary btn-full">Enviar por WhatsApp</button>
@@ -726,12 +760,12 @@
     <!-- ========================================
          FOOTER
          ======================================== -->
-    <footer class="footer" role="contentinfo">
+    <footer class="footer tone-dark" role="contentinfo">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
-                    <img src="/assets/images/logo-mmc.png" alt="MMC Sistemas Eléctricos de Potencia"
-                        class="footer-logo">
+                    <img src="/assets/images/logo-mmc.webp" width="420" height="315" alt="MMC Sistemas Eléctricos de Potencia"
+                        class="footer-logo" loading="lazy">
                     <p>En MMC Sistemas Eléctricos de Potencia S.A. de C.V. transformamos tus proyectos en soluciones
                         eléctricas seguras, eficientes y de alto rendimiento.</p>
                     <p>Responsable: C.P. Alma Lucero Cinto Mejía</p>
@@ -769,12 +803,7 @@
     </footer>
 
     <!-- Modal NORMATECA (se llena desde normateca.js) -->
-    <div id="modal-normateca" class="normateca-modal">
-        <div class="normateca-content">
-            <span id="cerrar-modal-normateca" class="close">&times;</span>
-            <h2>Normateca</h2>
-        </div>
-    </div>
+    <dialog id="modal-normateca" class="dialog normateca-modal" aria-labelledby="normateca-title"></dialog>
 
     <script src="assets/js/index.js"></script>
     <script src="assets/js/normateca.js"></script>

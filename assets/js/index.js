@@ -1,244 +1,201 @@
 /**
  * MMC SISTEMAS ELÉCTRICOS DE POTENCIA
- * JavaScript - CARRUSEL SIMPLIFICADO QUE FUNCIONA
+ * Comportamiento del sitio (la Normateca vive en normateca.js).
+ *
+ *  1. Tema claro / oscuro
+ *  2. Encabezado compacto al desplazarse
+ *  3. Menú móvil
+ *  4. Sección activa en el menú
+ *  5. Formulario de cotización (WhatsApp)
+ *  6. Procedimientos CFE (cerrados hasta "Ver procedimiento")
+ *  7. Ventanas de detalle de servicios
  */
 
 const CONFIG = {
-    whatsappNumber: '5569067198',
-    companyName: 'MMC Sistemas Eléctricos de Potencia'
+    // Número en formato internacional: 52 (México) + 10 dígitos
+    whatsappNumber: '525569067198',
+    phoneDisplay: '55 6906 7198'
 };
 
-// ===== 1. MENÚ MÓVIL =====
+// ===== 1. TEMA CLARO / OSCURO =====
+// El tema inicial lo aplica un script en <head> para evitar parpadeo.
+function initTheme() {
+    const root = document.documentElement;
+    const btn = document.getElementById('themeToggle');
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+    const stored = () => {
+        try { return localStorage.getItem('mmc-tema'); } catch (e) { return null; }
+    };
+
+    function apply(theme, save) {
+        if (theme) {
+            root.setAttribute('data-theme', theme);
+        } else {
+            root.removeAttribute('data-theme');
+        }
+        const active = theme || (media.matches ? 'dark' : 'light');
+        root.setAttribute('data-theme-active', active);
+        if (btn) {
+            btn.setAttribute('aria-label', active === 'dark' ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro');
+        }
+        if (save) {
+            try { localStorage.setItem('mmc-tema', theme); } catch (e) { /* sin almacenamiento */ }
+        }
+    }
+
+    apply(stored(), false);
+
+    btn?.addEventListener('click', () => {
+        const next = root.getAttribute('data-theme-active') === 'dark' ? 'light' : 'dark';
+        apply(next, true);
+    });
+
+    // Si la persona no eligió tema, seguir los cambios del dispositivo
+    media.addEventListener?.('change', () => {
+        if (!stored()) apply(null, false);
+    });
+}
+
+// ===== 2. ENCABEZADO COMPACTO =====
+function initHeader() {
+    const header = document.getElementById('header');
+    if (!header) return;
+    let ticking = false;
+
+    const update = () => {
+        header.classList.toggle('is-scrolled', window.scrollY > 40);
+        ticking = false;
+    };
+
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            requestAnimationFrame(update);
+            ticking = true;
+        }
+    }, { passive: true });
+
+    update();
+}
+
+// ===== 3. MENÚ MÓVIL =====
 function initMobileMenu() {
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
-    if (!menuToggle || !navLinks) return;
+    const toggle = document.getElementById('menuToggle');
+    const nav = document.getElementById('navLinks');
+    if (!toggle || !nav) return;
 
-    menuToggle.addEventListener('click', () => {
-        navLinks.classList.toggle('active');
-        document.body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+    function setOpen(open) {
+        nav.classList.toggle('active', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+        toggle.setAttribute('aria-label', open ? 'Cerrar menú de navegación' : 'Abrir menú de navegación');
+        document.body.classList.toggle('no-scroll', open);
+    }
+
+    toggle.addEventListener('click', () => setOpen(!nav.classList.contains('active')));
+
+    nav.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => setOpen(false));
     });
 
-    navLinks.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-            navLinks.classList.remove('active');
-            document.body.style.overflow = '';
-        });
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && nav.classList.contains('active')) {
+            setOpen(false);
+            toggle.focus();
+        }
     });
-}
 
-// ===== 2. SMOOTH SCROLL =====
-function initSmoothScroll() {
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            const targetId = this.getAttribute('href');
-            if (targetId === '#') return;
-            const target = document.querySelector(targetId);
-            if (target) {
-                const headerHeight = document.getElementById('header')?.offsetHeight || 0;
-                window.scrollTo({
-                    top: target.getBoundingClientRect().top + window.pageYOffset - headerHeight,
-                    behavior: 'smooth'
-                });
-            }
-        });
+    // Al pasar a pantalla ancha, cerrar el menú
+    window.matchMedia('(min-width: 1181px)').addEventListener?.('change', (e) => {
+        if (e.matches) setOpen(false);
     });
 }
 
-// ===== 3. WHATSAPP =====
+// ===== 4. SECCIÓN ACTIVA EN EL MENÚ =====
+function initScrollSpy() {
+    if (!('IntersectionObserver' in window)) return;
+    const links = Array.from(document.querySelectorAll('.nav-link[href^="#"]'));
+    const map = new Map();
+
+    links.forEach(link => {
+        const target = document.querySelector(link.getAttribute('href'));
+        if (!target) return;
+        // "Contacto" apunta a un bloque dentro de la sección de cotización
+        const section = target.closest('section') || target;
+        map.set(section, link);
+    });
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            links.forEach(l => l.removeAttribute('aria-current'));
+            map.get(entry.target)?.setAttribute('aria-current', 'true');
+        });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+
+    // Secciones sin enlace (portada, mantenimiento…) limpian la marca al pasar por ellas
+    document.querySelectorAll('main section, body > section').forEach(sec => {
+        if (!map.has(sec)) map.set(sec, null);
+    });
+
+    map.forEach((_, section) => observer.observe(section));
+}
+
+// ===== 5. FORMULARIO DE COTIZACIÓN =====
 function initQuoteForm() {
     const form = document.getElementById('quoteForm');
+    const status = document.getElementById('formStatus');
     if (!form) return;
 
-    form.addEventListener('submit', function (e) {
+    const servicios = {
+        instalacion: 'Instalación Eléctrica',
+        mantenimiento: 'Mantenimiento Preventivo/Correctivo/Predictivo',
+        proyecto: 'Diseño de Proyecto',
+        cfe: 'Gestoría y trámites ante CFE',
+        pruebas: 'Pruebas Eléctricas',
+        termografia: 'Termografía Infrarroja',
+        otro: 'Otro'
+    };
+
+    function showStatus(type, text) {
+        if (!status) return;
+        status.className = 'form-status ' + (type === 'ok' ? 'is-ok' : 'is-error');
+        status.textContent = text;
+    }
+
+    // Quitar la marca de error al corregir un campo
+    form.addEventListener('input', (e) => {
+        if (e.target.matches('.input')) e.target.removeAttribute('aria-invalid');
+    });
+
+    form.addEventListener('submit', (e) => {
         e.preventDefault();
 
-        const data = {
-            nombre: document.getElementById('nombre').value.trim(),
-            empresa: document.getElementById('empresa').value.trim(),
-            email: document.getElementById('email').value.trim(),
-            telefono: document.getElementById('telefono').value.trim(),
-            servicio: document.getElementById('servicio').value,
-            mensaje: document.getElementById('mensaje').value.trim()
-        };
+        const required = Array.from(form.querySelectorAll('[required]'));
+        const invalid = required.filter(el => !el.value.trim() || (el.type === 'email' && !el.checkValidity()));
 
-        // Validación básica
-        if (!data.nombre || !data.email || !data.telefono || !data.servicio || !data.mensaje) {
-            alert('Por favor completa todos los campos obligatorios');
+        required.forEach(el => el.removeAttribute('aria-invalid'));
+        if (invalid.length) {
+            invalid.forEach(el => el.setAttribute('aria-invalid', 'true'));
+            const names = invalid.map(el => form.querySelector(`label[for="${el.id}"]`)?.childNodes[0].textContent.trim() || el.name);
+            showStatus('error', `Revisa estos campos: ${names.join(', ')}.`);
+            invalid[0].focus();
             return;
         }
 
-        // Generar mensaje
-        const servicios = {
-            'instalacion': 'Instalación Eléctrica',
-            'mantenimiento': 'Mantenimiento Preventivo/Correctivo/Predictivo',
-            'proyecto': 'Diseño de Proyecto',
-            'cfe': 'Gestoría y trámites ante CFE',
-            'pruebas': 'Pruebas Eléctricas',
-            'termografia': 'Termografía Infrarroja',
-            'otro': 'Otro'
-        };
+        const v = (id) => document.getElementById(id).value.trim();
+        let msg = '*Solicitud de Cotización*\n\n';
+        msg += `👤 *Nombre:* ${v('nombre')}\n`;
+        if (v('empresa')) msg += `🏢 *Empresa:* ${v('empresa')}\n`;
+        msg += `📧 *Email:* ${v('email')}\n`;
+        msg += `📱 *Teléfono:* ${v('telefono')}\n`;
+        msg += `⚡ *Servicio:* ${servicios[v('servicio')] || v('servicio')}\n\n`;
+        msg += `📝 *Descripción:*\n${v('mensaje')}`;
 
-        let msg = `*Solicitud de Cotización*\n\n`;
-        msg += `👤 *Nombre:* ${data.nombre}\n`;
-        if (data.empresa) msg += `🏢 *Empresa:* ${data.empresa}\n`;
-        msg += `📧 *Email:* ${data.email}\n`;
-        msg += `📱 *Teléfono:* ${data.telefono}\n`;
-        msg += `⚡ *Servicio:* ${servicios[data.servicio]}\n\n`;
-        msg += `📝 *Descripción:*\n${data.mensaje}`;
-
-        // Abrir WhatsApp
         const url = `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`;
-        window.open(url, '_blank');
+        window.open(url, '_blank', 'noopener');
 
-        // Mostrar confirmación
-        alert('¡Gracias! Serás redirigido a WhatsApp');
+        showStatus('ok', `Abrimos WhatsApp con tu solicitud lista para enviar. Si no se abrió, escríbenos al ${CONFIG.phoneDisplay}.`);
         form.reset();
-    });
-}
-
-// ===== 4. CARRUSEL - VERSIÓN ULTRA SIMPLE =====
-function initCarousel() {
-    const track = document.getElementById('carouselTrack');
-    const prevBtn = document.getElementById('carouselPrev');
-    const nextBtn = document.getElementById('carouselNext');
-    const indicatorsContainer = document.getElementById('carouselIndicators');
-
-    if (!track) {
-        console.warn('⚠️ Carrusel no encontrado');
-        return;
-    }
-
-    const slides = Array.from(track.querySelectorAll('.carousel-slide'));
-    const indicators = Array.from(indicatorsContainer?.querySelectorAll('.indicator') || []);
-
-    if (slides.length === 0) {
-        console.warn('⚠️ No hay slides');
-        return;
-    }
-
-    let currentIndex = 0;
-    let autoplayTimer = null;
-
-    console.log(`✅ Carrusel cargado: ${slides.length} slides`);
-
-    // Función principal: cambiar slide
-    function goToSlide(index) {
-        // Validar índice
-        if (index < 0 || index >= slides.length) return;
-
-        console.log(`→ Mostrando slide ${index + 1}/${slides.length}`);
-
-        // Quitar active de todos
-        slides.forEach(slide => slide.classList.remove('active'));
-        indicators.forEach(ind => ind.classList.remove('active'));
-
-        // Activar el slide actual
-        slides[index].classList.add('active');
-        if (indicators[index]) {
-            indicators[index].classList.add('active');
-        }
-
-        currentIndex = index;
-    }
-
-    // Siguiente slide
-    function nextSlide() {
-        const next = (currentIndex + 1) % slides.length;
-        goToSlide(next);
-    }
-
-    // Slide anterior
-    function prevSlide() {
-        const prev = (currentIndex - 1 + slides.length) % slides.length;
-        goToSlide(prev);
-    }
-
-    // Autoplay
-    function startAutoplay() {
-        stopAutoplay();
-        autoplayTimer = setInterval(nextSlide, 5000);
-        console.log('▶️ Autoplay iniciado (5s)');
-    }
-
-    function stopAutoplay() {
-        if (autoplayTimer) {
-            clearInterval(autoplayTimer);
-            autoplayTimer = null;
-        }
-    }
-
-    // Event listeners
-    prevBtn?.addEventListener('click', () => {
-        prevSlide();
-        startAutoplay(); // Reiniciar autoplay
-    });
-
-    nextBtn?.addEventListener('click', () => {
-        nextSlide();
-        startAutoplay(); // Reiniciar autoplay
-    });
-
-    indicators.forEach((indicator, index) => {
-        indicator.addEventListener('click', () => {
-            goToSlide(index);
-            startAutoplay(); // Reiniciar autoplay
-        });
-    });
-
-    // Pausa al hover
-    track.parentElement?.addEventListener('mouseenter', stopAutoplay);
-    track.parentElement?.addEventListener('mouseleave', startAutoplay);
-
-    // Teclado
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') {
-            prevSlide();
-            startAutoplay();
-        } else if (e.key === 'ArrowRight') {
-            nextSlide();
-            startAutoplay();
-        }
-    });
-
-    // Swipe móvil
-    let touchStartX = 0;
-    track.addEventListener('touchstart', (e) => {
-        touchStartX = e.touches[0].clientX;
-    }, { passive: true });
-
-    track.addEventListener('touchend', (e) => {
-        const touchEndX = e.changedTouches[0].clientX;
-        const diff = touchStartX - touchEndX;
-        if (Math.abs(diff) > 50) {
-            if (diff > 0) {
-                nextSlide();
-            } else {
-                prevSlide();
-            }
-            startAutoplay();
-        }
-    }, { passive: true });
-
-    // Iniciar
-    goToSlide(0);
-    startAutoplay();
-
-    console.log('✅ Carrusel inicializado correctamente');
-}
-
-// ===== 5. HEADER SHADOW =====
-function initHeaderShadow() {
-    const header = document.getElementById('header');
-    if (!header) return;
-
-    window.addEventListener('scroll', () => {
-        if (window.pageYOffset > 50) {
-            header.style.boxShadow = '0 4px 6px -1px rgba(0, 0, 0, 0.1)';
-        } else {
-            header.style.boxShadow = '0 1px 2px 0 rgba(0, 0, 0, 0.05)';
-        }
     });
 }
 
@@ -249,7 +206,6 @@ function initProcTabs() {
     const links = Array.from(document.querySelectorAll('.sum-link[data-tab]'));
     const closeBtn = document.getElementById('proc-close');
     if (!tabs.length || !area) return;
-    document.documentElement.classList.add('js-tabs');
 
     let current = tabs[0];
 
@@ -277,13 +233,13 @@ function initProcTabs() {
     function openArea(tab) {
         area.hidden = false;
         select(tab, false);
-        area.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        area.scrollIntoView({ block: 'start' });
     }
 
     function closeArea(returnTo) {
         area.hidden = true;
         updateLinks();
-        if (returnTo) returnTo.focus();
+        if (returnTo) returnTo.focus({ preventScroll: true });
     }
 
     tabs.forEach((tab, i) => {
@@ -312,7 +268,7 @@ function initProcTabs() {
     closeBtn?.addEventListener('click', () => {
         const link = links.find(l => l.dataset.tab === current.id);
         closeArea(link);
-        document.querySelector('.cfe-summary')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        document.querySelector('.cfe-summary')?.scrollIntoView({ block: 'start' });
     });
 
     // Estado inicial: procedimientos cerrados
@@ -322,48 +278,48 @@ function initProcTabs() {
 }
 
 // ===== 7. VENTANAS DE DETALLE DE SERVICIOS =====
+// Comportamiento común de las ventanas <dialog> (también lo usa la Normateca)
+function wireDialog(dlg, opener) {
+    dlg.addEventListener('close', () => {
+        document.body.classList.remove('no-scroll');
+        opener?.focus({ preventScroll: true });
+    });
+    // Cerrar al hacer clic fuera del contenido
+    dlg.addEventListener('click', (e) => {
+        if (e.target === dlg) dlg.close();
+    });
+    // Botón cerrar y enlaces internos marcados con data-close
+    dlg.addEventListener('click', (e) => {
+        if (e.target.closest('[data-close]')) dlg.close();
+    });
+}
+
+function openDialog(dlg) {
+    if (typeof dlg.showModal !== 'function') return false;
+    dlg.showModal();
+    document.body.classList.add('no-scroll');
+    return true;
+}
+
 function initServiceDialogs() {
     document.querySelectorAll('.svc-open[data-dialog]').forEach(btn => {
         const dlg = document.getElementById(btn.dataset.dialog);
-        if (!dlg || typeof dlg.showModal !== 'function') return;
-
-        btn.addEventListener('click', () => {
-            dlg.showModal();
-            document.body.classList.add('dialog-open');
-        });
-
-        dlg.addEventListener('close', () => {
-            document.body.classList.remove('dialog-open');
-            btn.focus({ preventScroll: true });
-        });
-
-        // Cerrar al hacer clic fuera del contenido
-        dlg.addEventListener('click', (e) => {
-            if (e.target === dlg) dlg.close();
-        });
-
-        // Botón cerrar y enlaces internos (cotización, procedimiento)
-        dlg.querySelectorAll('[data-close]').forEach(el => {
-            el.addEventListener('click', () => dlg.close());
-        });
+        if (!dlg) return;
+        wireDialog(dlg, btn);
+        btn.addEventListener('click', () => openDialog(dlg));
     });
 }
 
 // ===== INICIALIZACIÓN =====
 function init() {
-    console.log(`%c${CONFIG.companyName}`, 'color: #3b82f6; font-size: 20px; font-weight: bold;');
-    console.log('%c✓ Sitio cargado', 'color: #10b981; font-size: 14px;');
-
+    initTheme();
+    initHeader();
     initMobileMenu();
-    initSmoothScroll();
+    initScrollSpy();
     initQuoteForm();
-    initCarousel();
-    initHeaderShadow();
     initProcTabs();
     initServiceDialogs();
-    initNormateca();
-
-    console.log('%c✓ Todo inicializado', 'color: #3b82f6; font-size: 12px;');
+    if (typeof initNormateca === 'function') initNormateca();
 }
 
 if (document.readyState === 'loading') {

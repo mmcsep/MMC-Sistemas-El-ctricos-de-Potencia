@@ -59,6 +59,10 @@ function calcTotalSize(docs) {
 // ===================================================
 // 4. RENDERIZADO
 // ===================================================
+function escapeHTML(t) {
+    return String(t).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
 function renderNormatecaList() {
     const wrapper = document.getElementById("normateca-list-wrapper");
     const countEl = document.getElementById("normateca-count");
@@ -84,7 +88,7 @@ function renderNormatecaList() {
                 <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
                     <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
                 </svg>
-                <p>Sin resultados para "<strong>${normatecaQuery}</strong>"</p>
+                <p>Sin resultados para "<strong>${escapeHTML(normatecaQuery)}</strong>"</p>
                 <strong>Intenta con otro término de búsqueda</strong>
             </div>`;
         return;
@@ -119,7 +123,7 @@ function renderNormatecaList() {
             <!-- Acciones -->
             <div class="normateca-actions">
                 <a href="${ruta}" target="_blank" rel="noopener noreferrer"
-                   class="normateca-btn-view"
+                   class="btn btn-secondary normateca-btn-view"
                    title="Ver ${doc.nombre} en una nueva pestaña">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                         <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
@@ -128,7 +132,7 @@ function renderNormatecaList() {
                     Ver
                 </a>
                 <a href="${ruta}" download="${doc.nombre}"
-                   class="normateca-btn-download"
+                   class="btn btn-primary normateca-btn-download"
                    title="Descargar ${doc.nombre}"
                    onclick="animateDownload(this)">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
@@ -175,8 +179,7 @@ async function descargarTodoZip() {
     // Estado de carga en el botón
     const btnOrigHTML = zipBtn.innerHTML;
     zipBtn.innerHTML = `
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
-             style="animation:spin 1s linear infinite">
+        <svg class="spin" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
             <path d="M21 12a9 9 0 1 1-6.219-8.56"/>
         </svg>
         <span>Descargando…</span>`;
@@ -204,17 +207,14 @@ async function descargarTodoZip() {
 
     } catch (err) {
         console.error("Error al generar ZIP:", err);
-        alert("Ocurrió un error al generar el ZIP. Intenta descargar los archivos individualmente.");
+        const countEl = document.getElementById("normateca-count");
+        if (countEl) countEl.textContent = "No se pudo generar el ZIP. Descarga los documentos uno por uno con el botón Bajar.";
     } finally {
         zipBtn.innerHTML = btnOrigHTML;
         zipBtn.disabled = false;
     }
 }
 
-// Animación de spinner para el botón ZIP
-const spinStyle = document.createElement("style");
-spinStyle.textContent = `@keyframes spin { to { transform: rotate(360deg); } }`;
-document.head.appendChild(spinStyle);
 
 // ===================================================
 // 6. MODAL — abrir / cerrar
@@ -222,8 +222,9 @@ document.head.appendChild(spinStyle);
 function abrirNormateca() {
     const modal = document.getElementById("modal-normateca");
     if (!modal) return;
-    modal.classList.add("open");
-    document.body.style.overflow = "hidden";
+    if (typeof openDialog === "function" ? !openDialog(modal) : true) {
+        modal.setAttribute("open", "");
+    }
     // Reset estado
     normatecaQuery = "";
     const search = document.getElementById("normateca-search");
@@ -238,8 +239,8 @@ function abrirNormateca() {
 function cerrarNormateca() {
     const modal = document.getElementById("modal-normateca");
     if (!modal) return;
-    modal.classList.remove("open");
-    document.body.style.overflow = "";
+    if (typeof modal.close === "function") modal.close();
+    else modal.removeAttribute("open");
 }
 
 function actualizarSortBtn() {
@@ -257,14 +258,12 @@ function initNormateca() {
     // Reemplazar el HTML del modal con la estructura completa
     const modal = document.getElementById("modal-normateca");
     if (!modal) {
-        console.warn("No se encontró #modal-normateca en el HTML");
         return;
     }
 
-    modal.className = "normateca-modal";
 
     modal.innerHTML = `
-        <div class="normateca-content" role="dialog" aria-modal="true" aria-labelledby="normateca-title">
+        <div class="normateca-content">
 
             <!-- HEADER -->
             <div class="normateca-header">
@@ -281,7 +280,7 @@ function initNormateca() {
                             <p class="normateca-subtitle">Especificaciones de Construcción CFE</p>
                         </div>
                     </div>
-                    <button class="normateca-close" id="normateca-close-btn" aria-label="Cerrar normateca">
+                    <button type="button" class="dialog-close normateca-close" id="normateca-close-btn" aria-label="Cerrar la Normateca">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                             <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
                         </svg>
@@ -311,16 +310,16 @@ function initNormateca() {
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                         <circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/>
                     </svg>
-                    <input type="search" id="normateca-search" class="normateca-search"
+                    <input type="search" id="normateca-search" class="input normateca-search" aria-label="Buscar documento"
                            placeholder="Buscar documento…" autocomplete="off" spellcheck="false">
                 </div>
-                <button class="normateca-sort-btn" id="normateca-sort-btn" title="Ordenar A-Z / Z-A">
+                <button type="button" class="btn btn-secondary btn-sm normateca-sort-btn" id="normateca-sort-btn" title="Ordenar A-Z / Z-A" aria-label="Cambiar orden alfabético">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                         <path d="M3 6h18M7 12h10M11 18h2"/>
                     </svg>
                     <span>A-Z</span>
                 </button>
-                <button class="normateca-zip-btn" id="normateca-zip-btn" title="Descargar toda la normateca en ZIP">
+                <button type="button" class="btn btn-primary btn-sm normateca-zip-btn" id="normateca-zip-btn" title="Descargar toda la Normateca en un archivo ZIP">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                         <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                         <polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/>
@@ -330,7 +329,7 @@ function initNormateca() {
             </div>
 
             <!-- CONTADOR -->
-            <div class="normateca-results-count" id="normateca-count"></div>
+            <div class="normateca-results-count" id="normateca-count" aria-live="polite"></div>
 
             <!-- LISTA -->
             <div class="normateca-list-wrapper" id="normateca-list-wrapper"></div>
@@ -357,25 +356,15 @@ function initNormateca() {
     document.getElementById("normateca-zip-btn")
         .addEventListener("click", descargarTodoZip);
 
-    // Cerrar al click en el overlay (fuera del contenido)
-    modal.addEventListener("click", (e) => {
-        if (e.target === modal) cerrarNormateca();
-    });
-
-    // Cerrar con Escape
-    document.addEventListener("keydown", (e) => {
-        if (e.key === "Escape" && modal.classList.contains("open")) {
-            cerrarNormateca();
-        }
-    });
-
-    // Botón "Ver Normateca" en la página
+    // Botón "Consultar la Normateca" en la página
     const abrirBtn = document.getElementById("abrir-modal-normateca");
+
+    // Clic fuera, tecla Esc y regreso del foco: comportamiento común de ventanas (index.js)
+    if (typeof wireDialog === "function") wireDialog(modal, abrirBtn);
     if (abrirBtn) {
         abrirBtn.addEventListener("click", abrirNormateca);
     }
 
-    console.log("✅ Normateca inicializada:", NORMATECA_DOCS.length, "documentos");
 }
 
 // ===== Exportar para uso global (el botón puede llamarla directamente) =====
