@@ -1322,29 +1322,37 @@ textarea.input {
     transform: scale(1.04);
 }
 
-/* título destacado: banda oscura con línea de acento */
+/* título destacado: etiqueta de categoría + título condensado grande */
 .gallery-item figcaption {
     position: absolute;
     left: 0;
     right: 0;
     bottom: 0;
-    padding: 96px var(--sp-6) var(--sp-6);
-    font-size: clamp(1.25rem, 1.9vw, 1.75rem);
-    font-stretch: 85%;
-    font-weight: 750;
-    line-height: 1.15;
+    display: grid;
+    justify-items: start;
+    gap: var(--sp-3);
+    padding: 120px var(--sp-6) var(--sp-6);
     color: #fff;
-    text-shadow: 0 1px 12px rgba(0, 0, 0, 0.5);
-    background: linear-gradient(0deg, rgba(7, 29, 16, 0.96) 0%, rgba(7, 29, 16, 0.75) 45%, rgba(7, 29, 16, 0) 100%);
+    background: linear-gradient(0deg, rgba(7, 29, 16, 0.97) 0%, rgba(7, 29, 16, 0.8) 40%, rgba(7, 29, 16, 0) 100%);
 }
 
-.gallery-item figcaption::before {
-    content: '';
-    display: block;
-    width: 36px;
-    height: 3px;
-    margin-bottom: var(--sp-3);
-    background: var(--mmc-hoja);
+.gallery-tag {
+    padding: 5px 12px;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--mmc-noche);
+    background: #a8e08f;
+    border-radius: var(--r-control);
+}
+
+.gallery-title {
+    max-width: 20ch;
+    font-size: clamp(1.5rem, 2.6vw, 2.375rem);
+    font-stretch: 72%;
+    font-weight: 780;
+    line-height: 1;
+    letter-spacing: -0.01em;
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
 }
 
 /* --- Trámites CFE --- */
@@ -2251,8 +2259,12 @@ textarea.input {
     }
 
     .gallery-item figcaption {
-        padding: 56px var(--sp-4) var(--sp-4);
-        font-size: var(--fs-lg);
+        gap: var(--sp-2);
+        padding: 72px var(--sp-4) var(--sp-4);
+    }
+
+    .gallery-tag {
+        font-size: var(--fs-xs);
     }
 
     .proc-tabs {
