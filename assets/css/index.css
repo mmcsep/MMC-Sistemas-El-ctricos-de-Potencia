@@ -1322,7 +1322,7 @@ textarea.input {
     transform: scale(1.04);
 }
 
-/* título destacado: etiqueta de categoría + título condensado grande */
+/* título destacado: condensado grande sobre banda oscura */
 .gallery-item figcaption {
     position: absolute;
     left: 0;
@@ -1334,15 +1334,6 @@ textarea.input {
     padding: 120px var(--sp-6) var(--sp-6);
     color: #fff;
     background: linear-gradient(0deg, rgba(7, 29, 16, 0.97) 0%, rgba(7, 29, 16, 0.8) 40%, rgba(7, 29, 16, 0) 100%);
-}
-
-.gallery-tag {
-    padding: 5px 12px;
-    font-size: var(--fs-sm);
-    font-weight: 700;
-    color: var(--mmc-noche);
-    background: #a8e08f;
-    border-radius: var(--r-control);
 }
 
 .gallery-title {
@@ -2261,10 +2252,6 @@ textarea.input {
     .gallery-item figcaption {
         gap: var(--sp-2);
         padding: 72px var(--sp-4) var(--sp-4);
-    }
-
-    .gallery-tag {
-        font-size: var(--fs-xs);
     }
 
     .proc-tabs {
