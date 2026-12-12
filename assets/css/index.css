@@ -723,12 +723,15 @@ textarea.input {
 
 .logo {
     display: flex;
+    flex: 0 1 auto;
+    min-width: 0;
     align-items: center;
     gap: 14px;
     text-decoration: none;
 }
 
 .logo-img {
+    flex-shrink: 0;
     width: auto;
     height: var(--logo-h);
     border-radius: var(--r-control);
@@ -758,7 +761,8 @@ textarea.input {
     font-weight: 650;
     font-stretch: 88%;
     color: var(--text);
-    white-space: nowrap;
+    /* si no cabe en una línea, baja a dos en vez de encimarse con el menú */
+    text-wrap: balance;
 }
 
 .logo-text small {
@@ -768,6 +772,7 @@ textarea.input {
 
 .nav-links {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     gap: var(--sp-1);
 }
@@ -803,6 +808,11 @@ textarea.input {
 
 .nav-link[aria-current="true"]::after {
     transform: scaleX(1);
+}
+
+/* el teléfono solo va en el menú móvil; en computadora no cabe junto al nombre */
+.nav-phone {
+    display: none;
 }
 
 .nav-phone a {
@@ -2371,6 +2381,10 @@ fieldset.field {
     .nav-links.active {
         transform: translateX(0);
         visibility: visible;
+    }
+
+    .nav-phone {
+        display: block;
     }
 
     .nav-link,
