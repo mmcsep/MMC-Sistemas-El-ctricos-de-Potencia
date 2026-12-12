@@ -10,6 +10,7 @@
  *  6. Procedimientos CFE (cerrados hasta "Ver procedimiento")
  *  7. Ventanas de detalle de servicios
  *  8. Galería de proyectos en movimiento
+ *  9. Visor de fotos en grande
  */
 
 const CONFIG = {
@@ -351,6 +352,58 @@ function initGallery() {
     });
 }
 
+// ===== 9. VISOR DE FOTOS EN GRANDE =====
+function initLightbox() {
+    const gallery = document.getElementById('gallery');
+    const dlg = document.getElementById('lightbox');
+    if (!gallery || !dlg || typeof dlg.showModal !== 'function') return;
+
+    const img = document.getElementById('lightboxImg');
+    const caption = document.getElementById('lightboxCaption');
+    const count = document.getElementById('lightboxCount');
+
+    // Fotos originales (sin las copias que hacen girar la galería)
+    const items = Array.from(gallery.querySelectorAll('.gallery-item:not([aria-hidden])')).map(fig => {
+        const pic = fig.querySelector('img');
+        const large = pic.getAttribute('srcset')?.split(',').pop().trim().split(' ')[0] || pic.src;
+        return { src: large, text: fig.querySelector('figcaption').textContent.trim() };
+    });
+    let index = 0;
+    let opener = null;
+
+    function show(i) {
+        index = (i + items.length) % items.length;
+        img.src = items[index].src;
+        img.alt = items[index].text;
+        caption.textContent = items[index].text;
+        count.textContent = `${index + 1} / ${items.length}`;
+    }
+
+    gallery.addEventListener('click', (e) => {
+        const btn = e.target.closest('.gallery-open');
+        if (!btn) return;
+        const text = btn.closest('.gallery-item').querySelector('figcaption').textContent.trim();
+        opener = btn;
+        show(Math.max(0, items.findIndex(it => it.text === text)));
+        openDialog(dlg);
+        gallery.classList.add('is-viewing');
+    });
+
+    document.getElementById('lightboxPrev').addEventListener('click', () => show(index - 1));
+    document.getElementById('lightboxNext').addEventListener('click', () => show(index + 1));
+
+    dlg.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); }
+        if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); }
+    });
+
+    wireDialog(dlg, null);
+    dlg.addEventListener('close', () => {
+        gallery.classList.remove('is-viewing');
+        opener?.focus({ preventScroll: true });
+    });
+}
+
 // ===== INICIALIZACIÓN =====
 function init() {
     initTheme();
@@ -361,6 +414,7 @@ function init() {
     initProcTabs();
     initServiceDialogs();
     initGallery();
+    initLightbox();
     if (typeof initNormateca === 'function') initNormateca();
 }
 
