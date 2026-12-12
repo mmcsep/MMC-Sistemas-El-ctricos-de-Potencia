@@ -1223,46 +1223,87 @@ textarea.input {
     color: var(--text-muted);
 }
 
-/* --- Proyectos (mosaico) --- */
+/* --- Proyectos: galería en movimiento (dos filas en sentidos opuestos) --- */
 .projects .section-head p {
     color: var(--text-muted);
 }
 
-.mosaic {
+.gallery-head-side {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    grid-auto-rows: 230px;
-    grid-auto-flow: dense;
-    gap: 10px;
+    gap: var(--sp-4);
+    justify-items: start;
 }
 
-.mosaic figure {
+.gallery-toggle .icon-play {
+    display: none;
+}
+
+.gallery-toggle[aria-pressed="true"] .icon-pause {
+    display: none;
+}
+
+.gallery-toggle[aria-pressed="true"] .icon-play {
+    display: block;
+}
+
+.gallery {
+    display: grid;
+    gap: var(--sp-4);
+    /* ocupa todo el ancho de la pantalla */
+    margin: 0 calc(50% - 50vw);
+}
+
+.gallery-row {
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.gallery-track {
+    display: flex;
+    gap: var(--sp-4);
+    width: max-content;
+    animation: gallery-scroll var(--gallery-dur, 60s) linear infinite;
+}
+
+.gallery-row[data-direction="right"] .gallery-track {
+    animation-direction: reverse;
+}
+
+.gallery-row:hover .gallery-track,
+.gallery-row:focus-within .gallery-track,
+.gallery.is-paused .gallery-track {
+    animation-play-state: paused;
+}
+
+@keyframes gallery-scroll {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+.gallery-item {
     position: relative;
+    flex: 0 0 auto;
+    width: 400px;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
     background: var(--mmc-noche-2);
     border-radius: var(--r-card);
 }
 
-.mosaic .m-tall {
-    grid-row: span 2;
-}
-
-.mosaic .m-wide {
-    grid-column: span 2;
-}
-
-.mosaic img {
+.gallery-item img {
     width: 100%;
     height: 100%;
     object-fit: cover;
     transition: transform 0.5s var(--ease);
 }
 
-.mosaic figure:hover img {
-    transform: scale(1.03);
+.gallery-item:hover img {
+    transform: scale(1.04);
 }
 
-.mosaic figcaption {
+.gallery-item figcaption {
     position: absolute;
     left: 0;
     right: 0;
@@ -1273,6 +1314,23 @@ textarea.input {
     line-height: 1.35;
     color: #fff;
     background: linear-gradient(0deg, rgba(7, 29, 16, 0.9), rgba(7, 29, 16, 0));
+}
+
+/* Sin animación (movimiento reducido o sin JavaScript): filas que se deslizan con el dedo o la rueda */
+.gallery.is-static .gallery-row {
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-mask-image: none;
+    mask-image: none;
+    padding: 0 var(--gutter);
+}
+
+.gallery.is-static .gallery-track {
+    animation: none;
+}
+
+.gallery.is-static .gallery-item {
+    scroll-snap-align: start;
 }
 
 /* --- Trámites CFE --- */
@@ -2095,11 +2153,6 @@ textarea.input {
         padding: 96px 0;
     }
 
-    .mosaic {
-        grid-template-columns: repeat(2, 1fr);
-        grid-auto-rows: 200px;
-    }
-
     .cfe-head {
         flex-direction: column;
         align-items: flex-start;
@@ -2170,14 +2223,18 @@ textarea.input {
         text-align: left;
     }
 
-    .mosaic {
-        grid-auto-rows: 160px;
-        gap: 6px;
+    .gallery,
+    .gallery-track {
+        gap: var(--sp-3);
     }
 
-    .mosaic figcaption {
-        padding: 36px 10px 10px;
-        font-size: var(--fs-xs);
+    .gallery-item {
+        width: 280px;
+    }
+
+    .gallery-item figcaption {
+        padding: 36px var(--sp-3) var(--sp-3);
+        font-size: var(--fs-sm);
     }
 
     .proc-tabs {

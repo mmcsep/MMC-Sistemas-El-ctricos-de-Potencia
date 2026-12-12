@@ -9,6 +9,7 @@
  *  5. Formulario de cotización (WhatsApp)
  *  6. Procedimientos CFE (cerrados hasta "Ver procedimiento")
  *  7. Ventanas de detalle de servicios
+ *  8. Galería de proyectos en movimiento
  */
 
 const CONFIG = {
@@ -310,6 +311,46 @@ function initServiceDialogs() {
     });
 }
 
+// ===== 8. GALERÍA DE PROYECTOS EN MOVIMIENTO =====
+// Para agregar fotos basta con añadir otro <figure class="gallery-item"> en index.html.
+function initGallery() {
+    const gallery = document.getElementById('gallery');
+    const toggle = document.getElementById('galleryToggle');
+    if (!gallery) return;
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduce.matches) {
+        // Sin movimiento automático: filas que se deslizan manualmente
+        gallery.classList.add('is-static');
+        if (toggle) toggle.hidden = true;
+        return;
+    }
+
+    const SPEED = 40; // píxeles por segundo
+
+    gallery.querySelectorAll('.gallery-track').forEach(track => {
+        // Duplicar las fotos para un giro continuo; las copias se ocultan a lectores de pantalla
+        Array.from(track.children).forEach(item => {
+            const clone = item.cloneNode(true);
+            clone.setAttribute('aria-hidden', 'true');
+            clone.querySelectorAll('img').forEach(img => { img.loading = 'lazy'; });
+            track.appendChild(clone);
+        });
+        const setDuration = () => {
+            const half = track.scrollWidth / 2;
+            track.style.setProperty('--gallery-dur', Math.max(20, half / SPEED) + 's');
+        };
+        setDuration();
+        window.addEventListener('resize', setDuration, { passive: true });
+    });
+
+    toggle?.addEventListener('click', () => {
+        const paused = gallery.classList.toggle('is-paused');
+        toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        toggle.querySelector('span').textContent = paused ? 'Reanudar' : 'Pausar';
+    });
+}
+
 // ===== INICIALIZACIÓN =====
 function init() {
     initTheme();
@@ -319,6 +360,7 @@ function init() {
     initQuoteForm();
     initProcTabs();
     initServiceDialogs();
+    initGallery();
     if (typeof initNormateca === 'function') initNormateca();
 }
 

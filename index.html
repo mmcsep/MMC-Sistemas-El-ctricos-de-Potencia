@@ -351,60 +351,75 @@
     </section>
 
     <!-- ========================================
-         PROYECTOS (mosaico)
+         PROYECTOS (galería en movimiento)
          ======================================== -->
     <section id="proyectos" class="projects tone-dark">
         <div class="container">
             <div class="section-head">
                 <h2>Proyectos realizados</h2>
-                <p>Trabajos de MMC en instalaciones eléctricas de media y baja tensión.</p>
+                <div class="gallery-head-side">
+                    <p>Trabajos de MMC en instalaciones eléctricas de media y baja tensión.</p>
+                    <button type="button" class="gallery-toggle btn btn-secondary btn-sm" id="galleryToggle" aria-pressed="false">
+                        <svg class="icon-pause" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+                        <svg class="icon-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5z"/></svg>
+                        <span>Pausar</span>
+                    </button>
+                </div>
             </div>
 
-            <div class="mosaic">
-                <figure class="m-tall">
-                    <img src="assets/images/proyecto-5-640.webp" srcset="assets/images/proyecto-5-640.webp 640w, assets/images/proyecto-5-1200.webp 720w" sizes="(max-width: 900px) 50vw, 25vw" width="720" height="1280" alt="" loading="lazy">
-                    <figcaption>Transición aéreo-subterránea en media tensión 23 kV</figcaption>
-                </figure>
-                <figure class="m-wide">
-                    <img src="assets/images/proyecto-7-640.webp" srcset="assets/images/proyecto-7-640.webp 640w, assets/images/proyecto-7-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" width="1200" height="900" alt="" loading="lazy">
-                    <figcaption>Transformador trifásico tipo pedestal</figcaption>
-                </figure>
-                <figure>
-                    <img src="assets/images/proyecto-1-640.webp" srcset="assets/images/proyecto-1-640.webp 640w, assets/images/proyecto-1-1200.webp 960w" sizes="(max-width: 900px) 50vw, 25vw" width="960" height="1280" alt="" loading="lazy">
-                    <figcaption>Cable subterráneo AL-XLP-1/0</figcaption>
-                </figure>
-                <figure>
-                    <img src="assets/images/proyecto-10-640.webp" srcset="assets/images/proyecto-10-640.webp 640w, assets/images/proyecto-10-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" width="1200" height="900" alt="" loading="lazy">
-                    <figcaption>Transformador tipo seco 440 V</figcaption>
-                </figure>
-                <figure class="m-wide">
-                    <img src="assets/images/proyecto-2-640.webp" srcset="assets/images/proyecto-2-640.webp 640w, assets/images/proyecto-2-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" width="1200" height="675" alt="" loading="lazy">
-                    <figcaption>Concentración de medidores en baja tensión</figcaption>
-                </figure>
-                <figure class="m-tall">
-                    <img src="assets/images/proyecto-8-640.webp" srcset="assets/images/proyecto-8-640.webp 640w, assets/images/proyecto-8-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" width="1200" height="1600" alt="" loading="lazy">
-                    <figcaption>Maniobra para instalar transformador trifásico tipo poste</figcaption>
-                </figure>
-                <figure>
-                    <img src="assets/images/proyecto-3-640.webp" srcset="assets/images/proyecto-3-640.webp 640w, assets/images/proyecto-3-1200.webp 960w" sizes="(max-width: 900px) 50vw, 25vw" width="960" height="1280" alt="" loading="lazy">
-                    <figcaption>Equipo seccionador en media tensión</figcaption>
-                </figure>
-                <figure>
-                    <img src="assets/images/proyecto-4-640.webp" srcset="assets/images/proyecto-4-640.webp 640w, assets/images/proyecto-4-1200.webp 814w" sizes="(max-width: 900px) 50vw, 25vw" width="814" height="609" alt="" loading="lazy">
-                    <figcaption>Termografía infrarroja</figcaption>
-                </figure>
-                <figure class="m-wide">
-                    <img src="assets/images/proyecto-11-640.webp" srcset="assets/images/proyecto-11-640.webp 640w, assets/images/proyecto-11-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" width="1200" height="900" alt="" loading="lazy">
-                    <figcaption>Soportes y charola portacables para baja y media tensión</figcaption>
-                </figure>
-                <figure>
-                    <img src="assets/images/proyecto-6-640.webp" srcset="assets/images/proyecto-6-640.webp 640w, assets/images/proyecto-6-1200.webp 1200w" sizes="(max-width: 900px) 50vw, 25vw" width="1200" height="675" alt="" loading="lazy">
-                    <figcaption>Equipo compacto de medición en media tensión</figcaption>
-                </figure>
-                <figure>
-                    <img src="assets/images/proyecto-9-640.webp" srcset="assets/images/proyecto-9-640.webp 640w, assets/images/proyecto-9-1200.webp 960w" sizes="(max-width: 900px) 50vw, 25vw" width="960" height="1280" alt="" loading="lazy">
-                    <figcaption>Libranza de transición aéreo-subterránea</figcaption>
-                </figure>
+            <div class="gallery" id="gallery">
+                <div class="gallery-row" data-direction="left">
+                    <div class="gallery-track">
+                        <figure class="gallery-item">
+                            <img src="assets/images/proyecto-7-640.webp" srcset="assets/images/proyecto-7-640.webp 640w, assets/images/proyecto-7-1200.webp 1200w" sizes="(max-width: 640px) 280px, 400px" width="1200" height="900" alt="" loading="lazy">
+                            <figcaption>Transformador trifásico tipo pedestal</figcaption>
+                        </figure>
+                        <figure class="gallery-item">
+                            <img src="assets/images/proyecto-10-640.webp" srcset="assets/images/proyecto-10-640.webp 640w, assets/images/proyecto-10-1200.webp 1200w" sizes="(max-width: 640px) 280px, 400px" width="1200" height="900" alt="" loading="lazy">
+                            <figcaption>Transformador tipo seco 440 V</figcaption>
+                        </figure>
+                        <figure class="gallery-item">
+                            <img src="assets/images/proyecto-1-640.webp" srcset="assets/images/proyecto-1-640.webp 640w, assets/images/proyecto-1-1200.webp 960w" sizes="(max-width: 640px) 280px, 400px" width="960" height="1280" alt="" loading="lazy">
+                            <figcaption>Cable subterráneo AL-XLP-1/0</figcaption>
+                        </figure>
+                        <figure class="gallery-item">
+                            <img src="assets/images/proyecto-2-640.webp" srcset="assets/images/proyecto-2-640.webp 640w, assets/images/proyecto-2-1200.webp 1200w" sizes="(max-width: 640px) 280px, 400px" width="1200" height="675" alt="" loading="lazy">
+                            <figcaption>Concentración de medidores en baja tensión</figcaption>
+                        </figure>
+                        <figure class="gallery-item">
+                            <img src="assets/images/proyecto-3-640.webp" srcset="assets/images/proyecto-3-640.webp 640w, assets/images/proyecto-3-1200.webp 960w" sizes="(max-width: 640px) 280px, 400px" width="960" height="1280" alt="" loading="lazy">
+                            <figcaption>Equipo seccionador en media tensión</figcaption>
+                        </figure>
+                        <figure class="gallery-item">
+                            <img src="assets/images/proyecto-6-640.webp" srcset="assets/images/proyecto-6-640.webp 640w, assets/images/proyecto-6-1200.webp 1200w" sizes="(max-width: 640px) 280px, 400px" width="1200" height="675" alt="" loading="lazy">
+                            <figcaption>Equipo compacto de medición en media tensión</figcaption>
+                        </figure>
+                    </div>
+                </div>
+                <div class="gallery-row" data-direction="right">
+                    <div class="gallery-track">
+                        <figure class="gallery-item">
+                            <img src="assets/images/proyecto-5-640.webp" srcset="assets/images/proyecto-5-640.webp 640w, assets/images/proyecto-5-1200.webp 720w" sizes="(max-width: 640px) 280px, 400px" width="720" height="1280" alt="" loading="lazy">
+                            <figcaption>Transición aéreo-subterránea en media tensión 23 kV</figcaption>
+                        </figure>
+                        <figure class="gallery-item">
+                            <img src="assets/images/proyecto-9-640.webp" srcset="assets/images/proyecto-9-640.webp 640w, assets/images/proyecto-9-1200.webp 960w" sizes="(max-width: 640px) 280px, 400px" width="960" height="1280" alt="" loading="lazy">
+                            <figcaption>Libranza de transición aéreo-subterránea</figcaption>
+                        </figure>
+                        <figure class="gallery-item">
+                            <img src="assets/images/proyecto-4-640.webp" srcset="assets/images/proyecto-4-640.webp 640w, assets/images/proyecto-4-1200.webp 814w" sizes="(max-width: 640px) 280px, 400px" width="814" height="609" alt="" loading="lazy">
+                            <figcaption>Termografía infrarroja</figcaption>
+                        </figure>
+                        <figure class="gallery-item">
+                            <img src="assets/images/proyecto-11-640.webp" srcset="assets/images/proyecto-11-640.webp 640w, assets/images/proyecto-11-1200.webp 1200w" sizes="(max-width: 640px) 280px, 400px" width="1200" height="900" alt="" loading="lazy">
+                            <figcaption>Soportes y charola portacables para baja y media tensión</figcaption>
+                        </figure>
+                        <figure class="gallery-item">
+                            <img src="assets/images/proyecto-8-640.webp" srcset="assets/images/proyecto-8-640.webp 640w, assets/images/proyecto-8-1200.webp 1200w" sizes="(max-width: 640px) 280px, 400px" width="1200" height="1600" alt="" loading="lazy">
+                            <figcaption>Maniobra para instalar transformador trifásico tipo poste</figcaption>
+                        </figure>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
