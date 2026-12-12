@@ -9,8 +9,7 @@
  *  5. Formulario de cotización (WhatsApp)
  *  6. Procedimientos CFE (cerrados hasta "Ver procedimiento")
  *  7. Ventanas de detalle de servicios
- *  8. Galería de proyectos en movimiento
- *  9. Visor de fotos en grande
+ *  8. Galería de proyectos (desplazamiento manual)
  */
 
 const CONFIG = {
@@ -312,96 +311,63 @@ function initServiceDialogs() {
     });
 }
 
-// ===== 8. GALERÍA DE PROYECTOS EN MOVIMIENTO =====
+// ===== 8. GALERÍA DE PROYECTOS (una fila, desplazamiento manual) =====
 // Para agregar fotos basta con añadir otro <figure class="gallery-item"> en index.html.
 function initGallery() {
-    const gallery = document.getElementById('gallery');
-    const toggle = document.getElementById('galleryToggle');
-    if (!gallery) return;
+    const row = document.getElementById('galleryRow');
+    const prev = document.getElementById('galleryPrev');
+    const next = document.getElementById('galleryNext');
+    if (!row) return;
 
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (reduce.matches) {
-        // Sin movimiento automático: filas que se deslizan manualmente
-        gallery.classList.add('is-static');
-        if (toggle) toggle.hidden = true;
-        return;
+    const step = () => {
+        const item = row.querySelector('.gallery-item');
+        const gap = parseFloat(getComputedStyle(row.querySelector('.gallery-track')).columnGap) || 16;
+        return item ? item.offsetWidth + gap : row.clientWidth * 0.8;
+    };
+
+    function updateArrows() {
+        const max = row.scrollWidth - row.clientWidth - 2;
+        if (prev) prev.disabled = row.scrollLeft <= 2;
+        if (next) next.disabled = row.scrollLeft >= max;
     }
 
-    const SPEED = 40; // píxeles por segundo
-
-    gallery.querySelectorAll('.gallery-track').forEach(track => {
-        // Duplicar las fotos para un giro continuo; las copias se ocultan a lectores de pantalla
-        Array.from(track.children).forEach(item => {
-            const clone = item.cloneNode(true);
-            clone.setAttribute('aria-hidden', 'true');
-            clone.querySelectorAll('img').forEach(img => { img.loading = 'lazy'; });
-            track.appendChild(clone);
-        });
-        const setDuration = () => {
-            const half = track.scrollWidth / 2;
-            track.style.setProperty('--gallery-dur', Math.max(20, half / SPEED) + 's');
-        };
-        setDuration();
-        window.addEventListener('resize', setDuration, { passive: true });
-    });
-
-    toggle?.addEventListener('click', () => {
-        const paused = gallery.classList.toggle('is-paused');
-        toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
-        toggle.querySelector('span').textContent = paused ? 'Reanudar' : 'Pausar';
-    });
-}
-
-// ===== 9. VISOR DE FOTOS EN GRANDE =====
-function initLightbox() {
-    const gallery = document.getElementById('gallery');
-    const dlg = document.getElementById('lightbox');
-    if (!gallery || !dlg || typeof dlg.showModal !== 'function') return;
-
-    const img = document.getElementById('lightboxImg');
-    const caption = document.getElementById('lightboxCaption');
-    const count = document.getElementById('lightboxCount');
-
-    // Fotos originales (sin las copias que hacen girar la galería)
-    const items = Array.from(gallery.querySelectorAll('.gallery-item:not([aria-hidden])')).map(fig => {
-        const pic = fig.querySelector('img');
-        const large = pic.getAttribute('srcset')?.split(',').pop().trim().split(' ')[0] || pic.src;
-        return { src: large, text: fig.querySelector('figcaption').textContent.trim() };
-    });
-    let index = 0;
-    let opener = null;
-
-    function show(i) {
-        index = (i + items.length) % items.length;
-        img.src = items[index].src;
-        img.alt = items[index].text;
-        caption.textContent = items[index].text;
-        count.textContent = `${index + 1} / ${items.length}`;
+    function go(dir) {
+        row.scrollBy({ left: dir * step(), behavior: reduce.matches ? 'auto' : 'smooth' });
     }
 
-    gallery.addEventListener('click', (e) => {
-        const btn = e.target.closest('.gallery-open');
-        if (!btn) return;
-        const text = btn.closest('.gallery-item').querySelector('figcaption').textContent.trim();
-        opener = btn;
-        show(Math.max(0, items.findIndex(it => it.text === text)));
-        openDialog(dlg);
-        gallery.classList.add('is-viewing');
-    });
+    prev?.addEventListener('click', () => go(-1));
+    next?.addEventListener('click', () => go(1));
+    row.addEventListener('scroll', () => requestAnimationFrame(updateArrows), { passive: true });
+    window.addEventListener('resize', updateArrows, { passive: true });
+    updateArrows();
 
-    document.getElementById('lightboxPrev').addEventListener('click', () => show(index - 1));
-    document.getElementById('lightboxNext').addEventListener('click', () => show(index + 1));
-
-    dlg.addEventListener('keydown', (e) => {
-        if (e.key === 'ArrowLeft') { e.preventDefault(); show(index - 1); }
-        if (e.key === 'ArrowRight') { e.preventDefault(); show(index + 1); }
+    // Arrastrar con el mouse (en pantallas táctiles se desliza con el dedo de forma nativa)
+    let startX = 0, startLeft = 0, dragging = false;
+    row.addEventListener('pointerdown', (e) => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        dragging = true;
+        startX = e.clientX;
+        startLeft = row.scrollLeft;
+        row.setPointerCapture(e.pointerId);
     });
-
-    wireDialog(dlg, null);
-    dlg.addEventListener('close', () => {
-        gallery.classList.remove('is-viewing');
-        opener?.focus({ preventScroll: true });
+    row.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        if (Math.abs(dx) > 3) row.classList.add('is-dragging');
+        row.scrollLeft = startLeft - dx;
     });
+    const end = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        row.classList.remove('is-dragging');
+        if (row.hasPointerCapture?.(e.pointerId)) row.releasePointerCapture(e.pointerId);
+        // ajustar a la foto más cercana
+        const s = step();
+        row.scrollTo({ left: Math.round(row.scrollLeft / s) * s, behavior: reduce.matches ? 'auto' : 'smooth' });
+    };
+    row.addEventListener('pointerup', end);
+    row.addEventListener('pointercancel', end);
 }
 
 // ===== INICIALIZACIÓN =====
@@ -414,7 +380,6 @@ function init() {
     initProcTabs();
     initServiceDialogs();
     initGallery();
-    initLightbox();
     if (typeof initNormateca === 'function') initNormateca();
 }
 
