@@ -2102,6 +2102,331 @@ fieldset.field {
     color: var(--text-muted);
 }
 
+/* --- Accesos a cada herramienta (encabezado de Herramientas) --- */
+.tools-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 340px));
+    gap: var(--sp-3);
+    margin-top: var(--sp-6);
+    padding: 0;
+    list-style: none;
+}
+
+.tools-links a {
+    display: block;
+    height: 100%;
+    padding: var(--sp-4) var(--sp-5);
+    color: var(--text);
+    text-decoration: none;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-card);
+    transition: border-color var(--t-fast), background-color var(--t-fast);
+}
+
+.tools-links a:hover {
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.tools-links strong {
+    display: block;
+    font-size: var(--fs-lg);
+}
+
+.tools-links span {
+    display: block;
+    margin-top: 2px;
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+}
+
+.cfe-head-actions {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    gap: var(--sp-3);
+}
+
+/* --- Solicitud CFE (Formato 1) --- */
+.f1 p {
+    text-align: left;
+}
+
+.f1-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 40px;
+    align-items: start;
+}
+
+.f1-form {
+    display: grid;
+    gap: var(--sp-5);
+}
+
+.f1-sec {
+    min-width: 0;
+    margin: 0;
+    padding: var(--sp-6);
+    background: var(--surface-2);
+    border: 0;
+    border-radius: var(--r-card);
+    scroll-margin-top: 120px;
+}
+
+.f1-sec[hidden],
+.f1-form [hidden] {
+    display: none;
+}
+
+.f1-sec > legend {
+    float: left;
+    display: flex;
+    align-items: center;
+    gap: var(--sp-3);
+    width: 100%;
+    margin-bottom: var(--sp-5);
+    font-size: var(--fs-xl);
+    font-weight: 700;
+    color: var(--text);
+}
+
+.f1-sec > legend ~ * {
+    clear: both;
+}
+
+.f1-num {
+    display: inline-grid;
+    flex: none;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    color: var(--on-brand);
+    background: var(--brand);
+    border-radius: 50%;
+}
+
+.f1-sub {
+    margin: var(--sp-4) 0 var(--sp-3);
+    font-size: var(--fs-md);
+    font-weight: 700;
+}
+
+.f1-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--sp-3);
+    margin-bottom: var(--sp-3);
+}
+
+.f1-card {
+    position: relative;
+    cursor: pointer;
+}
+
+.f1-card input {
+    position: absolute;
+    opacity: 0;
+}
+
+.f1-card > span {
+    display: block;
+    height: 100%;
+    padding: var(--sp-4);
+    background: var(--surface);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-control);
+    transition: border-color var(--t-fast), box-shadow var(--t-fast);
+}
+
+.f1-card strong {
+    display: block;
+    font-size: var(--fs-md);
+}
+
+.f1-card small {
+    display: block;
+    margin-top: var(--sp-1);
+    font-size: var(--fs-sm);
+    color: var(--text-muted);
+}
+
+.f1-card:hover > span {
+    border-color: var(--brand);
+}
+
+.f1-card input:checked + span {
+    border-color: var(--brand);
+    box-shadow: inset 0 0 0 2px var(--brand);
+}
+
+.f1-card input:focus-visible + span {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+}
+
+.segmented-2 {
+    grid-template-columns: repeat(2, 1fr);
+}
+
+.f1-row-3 {
+    grid-template-columns: repeat(3, 1fr);
+}
+
+.f1-short {
+    max-width: 220px;
+}
+
+.f1-hint-top {
+    margin: calc(-1 * var(--sp-3)) 0 var(--sp-5);
+}
+
+.f1-check {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sp-3);
+    min-height: 44px;
+    margin-bottom: var(--sp-3);
+    font-size: var(--fs-md);
+    cursor: pointer;
+}
+
+.f1-check input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    accent-color: var(--brand);
+}
+
+.f1-checks {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0 var(--sp-4);
+}
+
+.f1-empty {
+    margin-bottom: var(--sp-4);
+    color: var(--text-muted);
+}
+
+.f1-mmc {
+    margin-bottom: var(--sp-5);
+}
+
+.f1-aside {
+    position: sticky;
+    top: calc(var(--header-h-compact) + 24px);
+    display: grid;
+    gap: var(--sp-4);
+}
+
+.f1-panel {
+    padding: var(--sp-5);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--r-card);
+    box-shadow: var(--shadow-1);
+}
+
+.f1-panel h2 {
+    margin-bottom: var(--sp-4);
+    font-size: var(--fs-xl);
+    font-stretch: 100%;
+}
+
+.f1-index {
+    margin: 0 0 var(--sp-5);
+    padding-left: 1.3em;
+    font-size: var(--fs-sm);
+}
+
+.f1-index li + li {
+    margin-top: 6px;
+}
+
+.f1-index a {
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.f1-index a:hover {
+    color: var(--link);
+    text-decoration: underline;
+}
+
+.f1-blank {
+    margin-top: var(--sp-3);
+    font-size: var(--fs-sm);
+}
+
+.f1-privacy {
+    margin-top: var(--sp-4);
+    padding-top: var(--sp-4);
+    font-size: var(--fs-xs);
+    color: var(--text-muted);
+    border-top: 1px solid var(--line);
+}
+
+.f1-clear {
+    margin-top: var(--sp-2);
+}
+
+.f1-clear.is-confirm {
+    color: #b42318;
+}
+
+:root[data-theme-active="dark"] .f1-clear.is-confirm {
+    color: #ff9b8f;
+}
+
+.f1-help {
+    padding: var(--sp-5);
+    font-size: var(--fs-sm);
+    background: var(--surface-2);
+    border-radius: var(--r-card);
+}
+
+.f1-help .link-action {
+    margin-top: var(--sp-2);
+    font-size: var(--fs-sm);
+}
+
+@media (max-width: 1100px) {
+    .f1-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .f1-aside {
+        position: static;
+    }
+
+    .f1-index {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .tools-links,
+    .f1-cards,
+    .f1-row-3 {
+        grid-template-columns: 1fr;
+    }
+
+    .f1-sec {
+        padding: var(--sp-5) var(--sp-4);
+    }
+
+    .f1-checks {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .segmented span {
+        padding-inline: 4px;
+    }
+}
+
 /* --- Párrafos justificados: solo en pantallas anchas (más de 1280 px), sin división de palabras.
        Textos grandes y columnas angostas siempre a la izquierda. --- */
 @media (min-width: 1281px) {
