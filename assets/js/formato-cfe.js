@@ -215,7 +215,7 @@
         }
         var d = forPdf();
         download(d, 'Solicitud-CFE' + (d.nombre ? '-' + slug(d.nombre) : '') + '.pdf', btnPdf).then(function () {
-            say('Listo. Imprime el PDF, fírmalo y entrégalo con tus requisitos en CFE.', 'ok');
+            say('Listo. Imprime las dos hojas (solicitud y requisitos), firma y entrégala en CFE con los documentos que se piden.', 'ok');
         }).catch(function () { });
     });
 
@@ -271,6 +271,26 @@
         save();
     });
     form.addEventListener('submit', function (e) { e.preventDefault(); });
+
+    // Requisitos del reverso, desde la misma fuente que el PDF
+    function fillList(id, items) {
+        var ol = document.getElementById(id);
+        if (!ol) return;
+        ol.innerHTML = '';
+        items.forEach(function (it) {
+            var li = document.createElement('li');
+            it.forEach(function (par) {
+                var pp = document.createElement('p');
+                pp.textContent = par;
+                li.appendChild(pp);
+            });
+            ol.appendChild(li);
+        });
+    }
+    if (window.MMCFormato1 && window.MMCFormato1.reverso) {
+        fillList('f1Requisitos', window.MMCFormato1.reverso.requisitos);
+        fillList('f1Recomendaciones', window.MMCFormato1.reverso.recomendaciones);
+    }
 
     restore();
     setToday();
