@@ -215,7 +215,7 @@
         }
         var d = forPdf();
         download(d, 'Solicitud-CFE' + (d.nombre ? '-' + slug(d.nombre) : '') + '.pdf', btnPdf).then(function () {
-            say('Listo. Imprime las dos hojas (solicitud y requisitos), firma y entrégala en CFE con los documentos que se piden.', 'ok');
+            say('Listo. Imprime la solicitud, fírmala y entrégala en CFE con los requisitos que se indican abajo.', 'ok');
         }).catch(function () { });
     });
 

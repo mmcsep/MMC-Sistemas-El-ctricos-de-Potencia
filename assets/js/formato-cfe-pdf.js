@@ -16,7 +16,7 @@
 
     var X0 = 10, X1 = 205.9, W = X1 - X0;
 
-    // Reverso del formato. Se escribe en mayúsculas en el PDF y tal cual en la página.
+    // Requisitos y recomendaciones del reverso del formato (se muestran en la página, no en el PDF).
     var REVERSO = {
         requisitos: [
             ['Tramitar la presente solicitud.'],
@@ -35,46 +35,6 @@
             ['En su caso, contar con las autorizaciones y permisos expedidos por las autoridades competentes, tales como: licencias de construcción, planos de lotificación, acuerdos publicados en la gaceta oficial de las entidades federativas para la autorización de fraccionamientos habitacionales y parques industriales, entre otros.']
         ]
     };
-
-    function reverso(doc) {
-        doc.addPage('letter', 'portrait');
-        doc.setDrawColor(INK[0], INK[1], INK[2]);
-        doc.setLineWidth(0.45);
-        doc.roundedRect(X0, 8, W, 263, 6, 6, 'S');
-        ink(INK);
-        var y = 22, L = 24, R = 196, size = 8.2, lh = 3.9;
-        function titulo(t) {
-            doc.setFont('helvetica', 'bold');
-            doc.setFontSize(9);
-            doc.text(t, 108, y, { align: 'center' });
-            y += 9;
-        }
-        function lista(items) {
-            items.forEach(function (it, i) {
-                doc.setFont('helvetica', 'normal');
-                doc.setFontSize(size);
-                doc.text((i + 1) + '.-', L - 8, y);
-                it.forEach(function (par, j) {
-                    var lines = doc.splitTextToSize(par.toUpperCase(), R - L);
-                    doc.text(lines, L, y);
-                    y += lines.length * lh + (j < it.length - 1 ? 3 : 0);
-                });
-                y += 4.2;
-            });
-        }
-        function ink(c) { doc.setTextColor(c[0], c[1], c[2]); }
-        titulo('REQUISITOS PARA OBTENER EL SERVICIO');
-        lista(REVERSO.requisitos);
-        y += 2;
-        titulo('RECOMENDACIONES GENERALES');
-        lista(REVERSO.recomendaciones);
-        y = Math.max(y + 10, 245);
-        doc.setFont('helvetica', 'bold');
-        doc.setFontSize(9);
-        doc.text('A T E N T A M E N T E', 108, y, { align: 'center' });
-        doc.setFontSize(8.5);
-        doc.text('COMISIÓN FEDERAL DE ELECTRICIDAD', 108, y + 11, { align: 'center' });
-    }
 
     function build(jsPDF, d) {
         d = d || {};
@@ -382,7 +342,6 @@
         lbl(X0 + 3, 276.6, 'IMPORTANTE:', 7);
         lbl(40, 276.6, 'FAVOR DE VERIFICAR LOS REQUISITOS Y RECOMENDACIONES LISTADOS AL REVERSO.', 6.6, false);
 
-        reverso(doc);
         return doc;
     }
 
