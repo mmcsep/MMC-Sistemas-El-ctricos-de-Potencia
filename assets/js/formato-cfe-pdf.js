@@ -136,13 +136,10 @@
         doc.setLineWidth(0.25);
         doc.line(52, 8, 52, 34);
         doc.line(140, 8, 140, 34);
-        lbl(16, 19, 'LOGOTIPO DEL', 6.8);
-        lbl(16, 23.5, 'SUMINISTRADOR', 6.8);
+        // Recuadros del logotipo y del nombre del suministrador: en blanco
 
         ink(GRIS);
         doc.setFont('helvetica', 'bold');
-        doc.setFontSize(11.5);
-        doc.text('NOMBRE DEL SUMINISTRADOR', 96, 15.5, { align: 'center' });
         doc.setFontSize(6.6);
         doc.text('SOLICITUD DE SERVICIO DE ENERGÍA ELÉCTRICA', 96, 21.5, { align: 'center' });
         doc.text('BAJO EL RÉGIMEN DE APORTACIONES', 96, 26, { align: 'center' });
