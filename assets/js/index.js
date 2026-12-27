@@ -386,6 +386,16 @@ function initMascots() {
     items.forEach((m) => {
         m.classList.add('is-waiting');
         io.observe(m);
+        // Brinca al pasar el cursor o al tocarlo
+        const body = m.querySelector('.mascot-body');
+        if (!body) return;
+        const jump = () => {
+            if (!m.classList.contains('is-in') || m.classList.contains('is-jump')) return;
+            m.classList.add('is-jump');
+            body.addEventListener('animationend', () => m.classList.remove('is-jump'), { once: true });
+        };
+        body.addEventListener('pointerenter', jump);
+        body.addEventListener('click', jump);
     });
 }
 
