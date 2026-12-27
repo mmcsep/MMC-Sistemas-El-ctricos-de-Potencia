@@ -2367,6 +2367,38 @@ fieldset.field {
     }
 }
 
+/* En el inicio de la portada: sobre la foto, arriba de los datos */
+.hero-mascot {
+    position: absolute;
+    top: 40px;
+    right: var(--gutter, 24px);
+    width: 220px;
+}
+
+.hero-mascot .mascot-img {
+    width: 180px;
+}
+
+.hero-mascot .mascot-bubble {
+    max-width: 220px;
+}
+
+@media (max-width: 1100px) {
+    .hero-mascot .mascot-img {
+        width: 150px;
+    }
+
+    .hero-mascot .mascot-bubble {
+        display: none;
+    }
+}
+
+@media (max-width: 900px) {
+    .hero-mascot {
+        display: none;
+    }
+}
+
 /* --- Accesos a cada herramienta (encabezado de Herramientas) --- */
 .tools-links {
     display: grid;
