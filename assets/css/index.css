@@ -2176,6 +2176,197 @@ fieldset.field {
     }
 }
 
+/* --- Mascota MMC --- */
+.mascot {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+}
+
+.mascot-img {
+    display: block;
+    width: 100%;
+    height: auto;
+    filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.22));
+}
+
+.mascot-bubble {
+    position: relative;
+    z-index: 1;
+    max-width: 230px;
+    margin: 0 0 var(--sp-3);
+    padding: var(--sp-3) var(--sp-4);
+    font-size: var(--fs-sm);
+    font-weight: 650;
+    line-height: 1.35;
+    color: #12301d;
+    text-align: left;
+    background: #ffffff;
+    border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.16);
+}
+
+.mascot-bubble::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -8px;
+    width: 16px;
+    height: 16px;
+    background: inherit;
+    transform: translateX(-50%) rotate(45deg);
+    border-radius: 0 0 3px 0;
+}
+
+/* Entrada única al aparecer en pantalla y luego un vaivén suave */
+.mascot.is-waiting .mascot-img {
+    opacity: 0;
+    transform: translateY(24px);
+}
+
+.mascot.is-waiting .mascot-bubble {
+    opacity: 0;
+    transform: translateY(8px) scale(0.92);
+}
+
+.mascot.is-in .mascot-img {
+    animation: mascot-in 0.7s var(--ease) both, mascot-float 4.5s ease-in-out 0.9s infinite;
+}
+
+.mascot.is-in .mascot-bubble {
+    animation: mascot-pop 0.45s var(--ease) 0.45s both;
+}
+
+@keyframes mascot-in {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes mascot-pop {
+    from { opacity: 0; transform: translateY(8px) scale(0.92); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes mascot-float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mascot.is-waiting .mascot-img,
+    .mascot.is-waiting .mascot-bubble {
+        opacity: 1;
+        transform: none;
+    }
+
+    .mascot.is-in .mascot-img,
+    .mascot.is-in .mascot-bubble {
+        animation: none;
+    }
+}
+
+/* En la portada: junto al bloque de herramientas */
+.promo-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: var(--sp-8);
+    align-items: end;
+}
+
+.promo-layout .mascot {
+    margin-bottom: calc(-1 * var(--section-y));
+}
+
+/* Globo en tono claro aunque esté dentro de una sección oscura */
+.mascot .mascot-bubble {
+    margin: 0 0 var(--sp-3);
+    font-size: var(--fs-sm);
+    color: #12301d;
+}
+
+/* En los encabezados de Herramientas y Solicitud CFE: globo a un lado */
+.tools-hero {
+    overflow: hidden;
+}
+
+.tools-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--sp-6);
+    align-items: end;
+}
+
+.tools-hero .mascot {
+    flex-direction: row-reverse;
+    align-items: flex-start;
+    gap: var(--sp-3);
+    margin-bottom: -64px;
+}
+
+.tools-hero .mascot-img {
+    width: 170px;
+}
+
+.tools-hero .mascot-bubble {
+    max-width: 200px;
+    margin-top: 30px;
+}
+
+.tools-hero .mascot-bubble::after {
+    left: -6px;
+    right: auto;
+    top: 22px;
+    bottom: auto;
+    transform: rotate(45deg);
+}
+
+@media (max-width: 1100px) {
+    .promo-layout {
+        grid-template-columns: 1fr;
+        gap: var(--sp-6);
+    }
+
+    .promo-layout .mascot {
+        flex-direction: row-reverse;
+        justify-content: center;
+        align-items: center;
+        gap: var(--sp-4);
+        margin-bottom: 0;
+    }
+
+    .promo-layout .mascot-img {
+        width: 130px;
+    }
+
+    .promo-layout .mascot-bubble::after {
+        left: -6px;
+        right: auto;
+        top: 50%;
+        bottom: auto;
+        transform: translateY(-50%) rotate(45deg);
+    }
+
+    .tools-hero .mascot-bubble {
+        display: none;
+    }
+
+    .tools-hero .mascot-img {
+        width: 130px;
+    }
+}
+
+@media (max-width: 900px) {
+    .tools-hero-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .tools-hero .mascot {
+        display: none;
+    }
+}
+
 /* --- Accesos a cada herramienta (encabezado de Herramientas) --- */
 .tools-links {
     display: grid;

@@ -370,6 +370,25 @@ function initGallery() {
     row.addEventListener('pointercancel', end);
 }
 
+// ===== MASCOTA: entra una sola vez cuando aparece en pantalla =====
+function initMascots() {
+    const items = document.querySelectorAll('.mascot');
+    if (!items.length || !('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            e.target.classList.remove('is-waiting');
+            e.target.classList.add('is-in');
+            io.unobserve(e.target);
+        });
+    }, { threshold: 0.35 });
+    items.forEach((m) => {
+        m.classList.add('is-waiting');
+        io.observe(m);
+    });
+}
+
 // ===== INICIALIZACIÓN =====
 function init() {
     initTheme();
@@ -380,6 +399,7 @@ function init() {
     initProcTabs();
     initServiceDialogs();
     initGallery();
+    initMascots();
     if (typeof initNormateca === 'function') initNormateca();
 }
 
