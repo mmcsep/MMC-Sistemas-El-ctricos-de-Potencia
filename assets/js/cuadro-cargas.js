@@ -11,35 +11,11 @@
     var form = document.getElementById('ccForm');
     if (!form) return;
 
-    var KEY = 'mmc-cuadro-cargas-v1';
+    var M = window.MMCCargas;
+    var KEY = M.KEY;
     var JSPDF_SRC = '/assets/vendor/jspdf.umd.min.js';
-
-    var SISTEMAS = {
-        '1f': { nombre: 'Monofásico 127 V (1F-2H)', vfn: 127, vff: 127, fases: ['A'] },
-        '2f': { nombre: 'Bifásico 220/127 V (2F-3H)', vfn: 127, vff: 220, fases: ['A', 'B'] },
-        '3f': { nombre: 'Trifásico 220/127 V (3F-4H)', vfn: 127, vff: 220, fases: ['A', 'B', 'C'] },
-        '3f480': { nombre: 'Trifásico 480/277 V (3F-4H)', vfn: 277, vff: 480, fases: ['A', 'B', 'C'] }
-    };
-
-    var TIPOS = {
-        alumbrado: 'Alumbrado',
-        contactos: 'Contactos',
-        motor: 'Motor o bomba',
-        clima: 'Aire acondicionado',
-        otro: 'Otro'
-    };
-
-    // Interruptores termomagnéticos comerciales (A)
-    var ITM = [15, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 125, 150, 175, 200, 225, 250, 300, 350, 400, 450, 500, 600, 700, 800];
-
-    // Cobre 75 °C, tabla 310-15(b)(16); "lim" = protección máxima (240-4(d))
-    var CAL = [
-        { c: '14 AWG', a: 20, lim: 15 }, { c: '12 AWG', a: 25, lim: 20 }, { c: '10 AWG', a: 35, lim: 30 },
-        { c: '8 AWG', a: 50 }, { c: '6 AWG', a: 65 }, { c: '4 AWG', a: 85 }, { c: '3 AWG', a: 100 },
-        { c: '2 AWG', a: 115 }, { c: '1 AWG', a: 130 }, { c: '1/0 AWG', a: 150 }, { c: '2/0 AWG', a: 175 },
-        { c: '3/0 AWG', a: 200 }, { c: '4/0 AWG', a: 230 }, { c: '250 kcmil', a: 255 }, { c: '300 kcmil', a: 285 },
-        { c: '350 kcmil', a: 310 }, { c: '400 kcmil', a: 335 }, { c: '500 kcmil', a: 380 }
-    ];
+    var SISTEMAS = M.SISTEMAS;
+    var TIPOS = M.TIPOS;
 
     var EJEMPLO = [
         { desc: 'Alumbrado LED', tipo: 'alumbrado', cant: 12, w: 10, polos: 1 },
@@ -83,45 +59,10 @@
         return ['ABC'];
     }
 
-    function corriente(w, polos) {
-        var s = sys(), p = fp();
-        if (!w) return 0;
-        if (polos === 1) return w / (s.vfn * p);
-        if (polos === 2) return w / (s.vff * p);
-        return w / (Math.sqrt(3) * s.vff * p);
-    }
-
-    function itmPara(i) {
-        if (!i) return null;
-        var need = i * 1.25;
-        for (var k = 0; k < ITM.length; k++) if (ITM[k] >= need) return ITM[k];
-        return null;
-    }
-
-    // Calibre que protege el interruptor: ampacidad >= interruptor, o bien la regla 240-4(b)
-    // (hasta 800 A se admite el interruptor comercial siguiente a la ampacidad del conductor)
-    function calibrePara(itm, i, minIdx) {
-        if (!itm) return null;
-        for (var k = minIdx || 0; k < CAL.length; k++) {
-            var c = CAL[k];
-            if (c.lim && itm > c.lim) continue;
-            if (c.a >= itm) return c.c;
-            if (itm <= 800 && c.a >= i * 1.25 && siguienteItm(c.a) >= itm) return c.c;
-        }
-        return null;
-    }
-    function siguienteItm(a) {
-        for (var k = 0; k < ITM.length; k++) if (ITM[k] >= a) return ITM[k];
-        return Infinity;
-    }
-
-    function calc(r) {
-        var w = (r.cant || 0) * (r.w || 0);
-        var i = corriente(w, r.polos);
-        var itm = itmPara(i);
-        var cal = calibrePara(itm, i, r.tipo === 'contactos' ? 1 : 0);
-        return { w: w, i: i, itm: itm, cal: cal };
-    }
+    function cfg() { return M.cfg({ sistema: sistemaEl.value, fp: fpEl.value, fd: fdEl.value }); }
+    function itmPara(i) { return M.itmPara(i); }
+    function calibrePara(itm, i, minIdx) { return M.calibrePara(itm, i, minIdx); }
+    function calc(r) { return M.circuito(r, cfg()); }
 
     function porFase() {
         var res = {};
